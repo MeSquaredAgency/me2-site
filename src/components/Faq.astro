@@ -9,7 +9,6 @@ const items = visibleFaq();
 <section id="faq" class="faq on-paper render-later" aria-labelledby="faq-title">
   <div class="wrap grid">
     <div class="side">
-      <p class="kicker">{c.kicker}</p>
       <h2 id="faq-title">{c.h2}</h2>
       <p class="aside">{c.aside.split(/(?<=[.?!])\s+/).map((s, i) => <>{i > 0 && ' '}<span>{s}</span></>)}</p>
       <EnquireLink source="questions" class="btn btn-dark"><span class="dot" aria-hidden="true"></span>{c.asideButton}</EnquireLink>
@@ -39,7 +38,7 @@ const items = visibleFaq();
     min-height: 44px; padding: 26px 0;
   }
   summary::-webkit-details-marker { display: none; }
-  .q { font-size: clamp(1.2rem, 1.6vw, 1.55rem); font-weight: 520; letter-spacing: -0.02em; line-height: 1.25; }
+  .q { font-family: var(--font-serif); font-size: clamp(1.45rem, 2vw, 1.95rem); font-weight: 400; letter-spacing: -0.008em; line-height: 1.2; }
   /* Plus that turns into a minus. */
   .pm { position: relative; width: 16px; height: 16px; flex: none; }
   .pm::before, .pm::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -0.75px; background: currentColor; transition: transform 400ms var(--ease-out); }

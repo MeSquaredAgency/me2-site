@@ -44,16 +44,15 @@ const services = [...servicePages].sort((a, b) => (a.section === b.section ? 0 :
     {flags.showLegalEntity && <p>{config.LEGAL_ENTITY}</p>}
     {flags.showCareers && <a href="/careers/">{c.careers}</a>}
     {flags.showPrivacyPage && <a href="/privacy/">{c.privacy}</a>}
+    {onHome && <p class="imagery">{c.imagery}</p>}
   </div>
-  <!-- The wordmark, edge to edge, sinking into the bottom of the page. Decorative (the logo above is the link). -->
-  <div class="wrap giant" aria-hidden="true"><Logo tone="light" height={400} /></div>
 </footer>
 <style>
   .site-footer { border-top: 1px solid var(--color-line-dark); }
   .top { display: grid; gap: 48px; padding-top: 88px; padding-bottom: 72px; }
   .col { display: grid; gap: 14px; align-content: start; }
   .col-title { font-size: 0.95rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; line-height: 1.4; color: var(--color-haze); }
-  .mail { font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 520; letter-spacing: -0.02em; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }
+  .mail { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 400; letter-spacing: -0.01em; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
   /* Every footer link is at least 44px tall, the comfortable tap size (WCAG 2.5.5). */
   ul a { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-mist); text-decoration: none; font-weight: 500; }
@@ -65,9 +64,7 @@ const services = [...servicePages].sort((a, b) => (a.section === b.section ? 0 :
   .bottom::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--color-line-dark); }
   /* At least 44px tall, the comfortable tap size (WCAG 2.5.5), like the other footer links. */
   .bottom a { color: var(--color-mist); display: inline-flex; align-items: center; min-height: 44px; }
-  .giant { padding-top: clamp(24px, 4vw, 56px); overflow: hidden; height: calc(min(100vw, var(--content-max) + 2 * var(--gutter)) * 0.36); box-sizing: border-box; }
-  .giant :global(.logo) { display: block; opacity: 0.06; }
-  .giant :global(.logo .logo-svg) { width: 100%; height: auto; }
+  .imagery { margin-left: auto; }
   @media (min-width: 640px) and (max-width: 1099px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
   @media (min-width: 1100px) { .top { grid-template-columns: 1.4fr 1.2fr 1.3fr 1fr; } }
 </style>

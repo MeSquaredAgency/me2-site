@@ -4,7 +4,35 @@
 Real photos of Me² (the Command Centre, the team, real client work) always beat stock. Any stock photo is **atmosphere only**: never captioned or described as Me²'s office, team or clients, and when one is used the footer must say "Photos are illustrative stock images." Never use stock or AI-generated people as staff or testimonials.
 
 ## Photos in use
-None. Since v0.13 (9 Oct 2026) the page uses no photographs: the real estate keys photo (Unsplash, Maria Ziegler) was removed with the real estate section, and the footer's stock-photo note with it. The hero's Command Centre board, the demo and the type carry the page.
+Proposed in the Dec 2026 ground-up redesign (branch `claude/project-thread-1osega`, not live). All Unsplash Licence, atmosphere only: businesses at work, never captioned as Me²'s team, office or clients; the home page footer says "Photos are illustrative stock images." No photo suggests one industry as our market (a shop owner holding keys was dropped for reading as real estate). EC, 9 Dec 2026: "less manual labour vibes", so the potter, blacksmith, machinist, workbench and roaster were swapped for offices, shops, studios and clinics.
+
+EC, 9 Dec 2026: with the photos taken out of the sections the page was "i hate that" (the page sections), so the three "Start where it hurts most" tiles (clinic-owner, plant-shop-owner, gift-shop-owner, each labelled), the photo beside the back-office list (pharmacist, consultant, cafe-owner, bakery, florist, barista, salon-owner) and the photo beside the promises (shop-owner) are back. Avoid photos that show a real business's name or sign.
+
+The owner photos carry a short label naming a kind of business ("Café owner", "Gym owner"): EC, 9 Dec 2026, "how am I supposed to know that they're business owners?". The label is a kind of business, never a name, and never a client.
+
+| File | Where | Photographer and source |
+| --- | --- | --- |
+| `src/assets/photos/cafe-owner.jpg` | Hero (first of five that cross-fade: café, shop, salon, restaurant, gym; each labelled with the kind of business); version C strip | SpotOn, unsplash.com/photos/2cGIkBSspFM |
+| `src/assets/photos/shop-owner.jpg` | Hero; version B gallery | Centre for Ageing Better, unsplash.com/photos/FsQ0fGd4Xfw |
+| `src/assets/photos/salon-owner.jpg` | Hero; version C strip (cropped on the right so she sits clear of the headline) | Land O'Lakes, Inc., unsplash.com/photos/A5xiXjyxmAU |
+| `src/assets/photos/restaurant-owner.jpg` | Hero; version B gallery | Vitaly Gariev, unsplash.com/photos/QGg-vsPYbu8 |
+| `src/assets/photos/gym-owner.jpg` | Hero; version C strip | Vitaly Gariev, unsplash.com/photos/V-gUIqzSXig |
+| `src/assets/photos/pharmacist.jpg` | Version C strip | National Cancer Institute, unsplash.com/photos/byGTytEGjBo |
+| `src/assets/photos/plant-shop-owner.jpg` | Version B gallery | Daniel Manta, unsplash.com/photos/OAe-Mpn02P8 |
+| `src/assets/photos/clinic-owner.jpg` | Version B gallery | Omar Lopez, unsplash.com/photos/oovoC0zQjxw |
+| `src/assets/photos/gift-shop-owner.jpg` | Version B gallery | ALLAN LAINEZ, unsplash.com/photos/hGdZAztpqv4 |
+| `src/assets/photos/consultant.jpg` | Back-office menu | Vitaly Gariev, unsplash.com (photo-1758598306980-c47a94c6708c) |
+| `src/assets/photos/bakery.jpg` | Back-office menu | Ekaterina Tyapkina, unsplash.com/photos/b5kN9ClBRNU |
+| `src/assets/photos/florist.jpg` | Back-office menu | Ellicia, unsplash.com/photos/24HcJhf0u6M |
+| `src/assets/photos/barista.jpg` | Back-office menu | Brooke Cagle, unsplash.com/photos/8jp-6SjVibM |
+| `src/assets/photos/dentist.jpg` | Back-office menu | Harold Hisona, unsplash.com (photo-1777331903190-341a3dd0441b) |
+| `src/assets/photos/architect.jpg` | Back-office menu | GN Group, unsplash.com (photo-1772442198907-765685249ea4) |
+| `src/assets/photos/shopkeeper.jpg` | "An extra set of hands" tile | Piret Ilver, unsplash.com (photo-1612012061228-78e9cb64cc16) |
+| `src/assets/photos/busy-shop.jpg` | "The whole back office" tile; back-office menu; behind version B's person section | Jay lee, unsplash.com/photos/EgoTV1eqKyY |
+| `src/assets/photos/storefront.jpg` | "Websites" tile | Kouji Tsuru, unsplash.com/photos/8QOiBUsU9FE |
+| `src/assets/photos/open-late.jpg` | Behind the closing contact section, darkened | Khachik Simonian, unsplash.com/photos/XYavU5BGF9o |
+
+Before (v0.13 to Nov 2026): none. Since v0.13 (9 Oct 2026) the page uses no photographs: the real estate keys photo (Unsplash, Maria Ziegler) was removed with the real estate section, and the footer's stock-photo note with it. The hero's Command Centre board, the demo and the type carry the page.
 
 ## Portfolio images (v0.15 proposal)
 Screenshots of real Me² projects, in `src/assets/work/<image>.png`, named by the project's `image` key in `content.work.items` (`src/content/site.ts`). Astro resizes them to AVIF and WebP at build time.

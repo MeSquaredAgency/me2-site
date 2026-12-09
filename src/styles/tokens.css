@@ -19,6 +19,8 @@
   --color-line: rgb(27 35 44 / 0.14);
   --color-line-dark: rgb(244 239 231 / 0.13);
 
+  /* Display face (Dec 2026 redesign): headlines only. Sentences stay in the sans. */
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 

@@ -62,10 +62,10 @@ const { tone = 'dark' } = Astro.props as { tone?: 'dark' | 'paper' };
   .nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
   .nav a {
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
-    font-size: 0.95rem; font-weight: 500; color: var(--color-haze); text-decoration: none;
+    font-size: 0.95rem; font-weight: 500; color: var(--color-mist); text-decoration: none;
     transition: color 300ms var(--ease);
   }
-  @media (hover: hover) and (pointer: fine) { .nav a:hover { color: var(--color-mist); } }
+  @media (hover: hover) and (pointer: fine) { .nav a:hover { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; } }
   /* Over a paper section the frosted bar is mid-grey, where haze falls short of 4.5:1; mist reads at 8:1. */
   .is-scrolled .nav a { color: var(--color-mist); }
   .bar :global(.cta) { min-height: 46px; padding: 0 20px 0 18px; font-size: 0.95rem; }

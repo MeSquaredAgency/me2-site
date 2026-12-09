@@ -47,6 +47,8 @@ export const content = {
     secondaryStart: 'See where to start',
     /** showLocations. EC, 19 Oct 2026: "Based in Phnom Penh". */
     location: 'Our team is based in Phnom Penh, Cambodia.',
+    /** The hero photo (Dec 2026 redesign): illustrative stock, a florist at work in her shop (Unsplash, Ellicia; docs/media.md). */
+    photoAlt: 'A florist at work behind the counter of her shop, surrounded by plants.',
     /**
      * The hero picture (EC, 21 Oct 2026: "It still looks entirely AI / computer based"): a sample conversation between
      * a business owner and their Me² person. Sample messages, labelled as such; no names, no faces, no real client.
@@ -104,6 +106,8 @@ export const content = {
     turn: '{SITE_NAME} takes all of it off your hands.',
     turnBody: "So you, your sales team and your front line can do what you're best at.",
     link: 'See where to start',
+    /** Beside the turn (Dec 2026 redesign): illustrative stock, a shopkeeper at her counter (Unsplash, Piret Ilver; docs/media.md). */
+    photoAlt: 'A shopkeeper handing a bag across the counter of her shop.',
   },
 
   work: {
@@ -206,6 +210,8 @@ export const content = {
       coming: 'Coming next: legal, tech development, consulting and strategy.',
       process: 'Every repeat task is written down as a process, so nothing stops if your person is ever away.',
       button: 'Talk to us about your back office',
+      /** A photo per area, beside the list: illustrative stock of businesses at work (docs/media.md). */
+      photos: ['pharmacist', 'consultant', 'cafe-owner', 'bakery', 'florist', 'barista', 'salon-owner'],
       topic: 'Whole back office',
     },
     /** EC: "Not in need of a full team, just an extra set of hands to do the admin". A Me² person owns the work; never AI on its own. */
@@ -267,6 +273,114 @@ export const content = {
     },
   },
 
+  /**
+   * The ground-up home page (Dec 2026 redesign, PROPOSED; EC: "it needs a total redesign from the ground up").
+   * New structure and words, written to the same rules: people first, no prices, names, results or clients claimed;
+   * the photos are illustrative stock of businesses at work (docs/media.md), never Me²'s team, office or clients.
+   * Older blocks above stay for the structured data, llms.txt and the other pages until this is approved.
+   */
+  home: {
+    hero: {
+      /** EC's hero line (14 Oct 2026), unchanged. */
+      h1: 'We run the back office. You run the business.',
+      sub: 'Your own dedicated {SITE_NAME} person, with our specialist in each kind of work behind them.',
+      pickLabel: 'What would you like off your plate?',
+      picks: [
+        { label: 'Finance and accounting', topic: 'Finance and accounting' },
+        { label: 'Admin', topic: 'Admin and operations' },
+        { label: 'Customer service', topic: 'Customer service and support' },
+        { label: 'Marketing', topic: 'Marketing, social media and paid ads' },
+        { label: 'The whole lot', topic: 'Whole back office' },
+        { label: 'A website', topic: 'Website or digital product' },
+      ],
+      location: 'Our team is based in Phnom Penh, Cambodia.',
+      photoAlt: 'A business owner sitting on the edge of a desk in his studio.',
+      /** EC, 9 Dec 2026: the hero cycles through different business owners; "less manual labour vibes"; then "how am I supposed to know that they're business owners?", so each is plainly in their own premises and labelled with the kind of business. Illustrative stock (docs/media.md). */
+      slides: [
+        { photo: 'cafe-owner', position: '70% 30%', label: 'Café owner' },
+        { photo: 'shop-owner', position: '66% 25%', label: 'Shop owner' },
+        { photo: 'salon-owner', position: '75% 30%', label: 'Salon owner' },
+        { photo: 'restaurant-owner', position: '70% 30%', label: 'Restaurant owner' },
+        { photo: 'gym-owner', position: '80% 20%', label: 'Gym owner' },
+      ],
+      pause: 'Pause the photos',
+      play: 'Play the photos',
+    },
+    paths: {
+      h2: 'Start where it hurts most.',
+      items: [
+        {
+          name: 'The whole back office',
+          line: 'Everything behind your front line, run by your own {SITE_NAME} person and our specialists.',
+          href: '#back-office',
+          link: 'See what we take on',
+          photo: 'clinic-owner',
+          label: 'Clinic owner',
+          alt: 'A clinic owner leaning on her reception desk.',
+        },
+        {
+          name: 'An extra set of hands',
+          line: 'One job off your plate, like the inbox, the invoices or the data entry.',
+          href: '#start',
+          link: 'How it starts',
+          photo: 'plant-shop-owner',
+          label: 'Plant shop owner',
+          alt: 'A plant shop owner smiling among the plants in her shop.',
+        },
+        {
+          name: 'Websites',
+          line: 'The site out front, designed and built to win the enquiry.',
+          href: '/services/websites/',
+          link: 'More about websites',
+          photo: 'gift-shop-owner',
+          label: 'Gift shop owner',
+          alt: 'A gift shop owner standing in front of her shelves.',
+        },
+      ],
+    },
+    person: {
+      /** A real photo of a {SITE_NAME} person who has agreed to it (file name in src/assets/photos/, without .jpg), and its alt text. Empty: no portrait. Never stock or AI-generated. */
+      portrait: '' as string,
+      portraitAlt: '' as string,
+      h2: 'One person who knows your business.',
+      body: "You get a trained {SITE_NAME} person, dedicated to you. They learn how you like things done, bring in our specialist for each kind of work, and they're the one you message when something comes up.",
+      points: [
+        'A person owns every task. AI does the drafting; our specialists check every name, date and number before anything leaves.',
+        'Every repeat task is written down as a process, so nothing stops if your person is ever away.',
+      ],
+      button: 'Talk to us',
+    },
+    office: {
+      h2: 'Everything behind your front line.',
+      intro: 'Hand over the lot, or one area at a time. Each is run by our specialist in it, and reported back to you by your {SITE_NAME} person.',
+      button: 'Talk to us about your back office',
+      /** A photo per area, beside the list: illustrative stock of businesses at work (docs/media.md). */
+      photos: ['pharmacist', 'consultant', 'cafe-owner', 'bakery', 'florist', 'barista', 'salon-owner'],
+    },
+    start: {
+      h2: 'Up and running in a fortnight.',
+      steps: [
+        { title: 'Tell us the job.', body: "What's eating your week, in a sentence or two. We reply, usually within 2 hours." },
+        { title: 'We learn how you work.', body: "A call to see your tools and how you like things done. You get a quote, so you know the price before anything starts." },
+        { title: 'Your person starts.', body: 'Within 2 weeks of your yes. They write each process down as they go and report back to you.' },
+      ],
+    },
+    trust: {
+      h2: 'Handing over your back office takes trust.',
+      photo: 'shop-owner',
+      photoAlt: 'A shop owner standing, arms folded, in the middle of his shop.',
+      items: [
+        { title: 'You know who’s looking after you.', body: 'One dedicated {SITE_NAME} person, and you can message them directly.' },
+        { title: 'If we get it wrong, we own it.', body: "You hear it from us, not your customers. We put it right at no charge and change the process." },
+        { title: 'Your business stays yours.', body: 'Your data, your logins and every process we write down belong to you.' },
+        { title: 'No lock-in.', body: "Month to month, with 30 days' notice either way. We keep your work by doing it well." },
+      ],
+    },
+    work: {
+      h2: 'Websites we have designed and built.',
+    },
+  },
+
   faq: {
     kicker: 'Questions',
     h2: 'Common questions.',
@@ -274,19 +388,11 @@ export const content = {
     asideButton: 'Talk to us',
     items: [
       {
-        q: 'What does {SITE_NAME} actually do?',
-        a: 'We run the back office of established businesses: admin, operations, customer service, finance, marketing, social media and paid ads, done by trained specialists in each area, backed by AI agents built for your business. We also design and build websites. You can start with an extra set of hands and add the rest later.',
-      },
-      {
         q: 'What does it cost?',
         a: "Every quote is built around what your business needs. The whole back office is one monthly fee, billed in advance. An extra set of hands is quoted per job. Websites are quoted per project: half to start, half at launch. You'll know the price before anything starts.",
         flag: 'showPricing',
       },
       /** The terms EC agreed on 16 Oct 2026 ("Yes, all good terms"). */
-      {
-        q: 'How soon can you start?',
-        a: 'Within 2 weeks of you saying yes.',
-      },
       {
         q: 'Is there a lock-in contract?',
         a: "No. Our back-office work runs month to month, and either of us can stop with 30 days' notice. Set-up is part of your quote and paid up front. If you leave, you keep everything: your data, your logins and the written processes we built for you. A website and its domain are yours once it's paid for.",
@@ -298,10 +404,6 @@ export const content = {
       {
         q: 'Is it people or AI doing the work?',
         a: "People, backed by AI. Your business gets its own trained {SITE_NAME} person as your main contact, and each kind of work is done by our specialist in it, like our marketing, finance and admin executives. AI agents set up for your business do the drafting and the volume, and a person checks it before it reaches you. We don't sell AI on its own.",
-      },
-      {
-        q: 'What if your team gets something wrong?',
-        a: "We fix it at no charge, tell you what happened, and update the written process so it doesn't happen again.",
       },
       {
         q: 'What happens to our data, and who can see it?',
@@ -316,10 +418,6 @@ export const content = {
       {
         q: 'How quickly will you reply?',
         a: 'Usually within 2 hours, evenings and weekends included.',
-      },
-      {
-        q: 'How do we get started?',
-        a: "Send us a short note about what you're working on. We'll tell you whether it's a fit, and what the first step would look like.",
       },
     ],
   },
@@ -475,6 +573,8 @@ export const content = {
     careers: 'Careers',
     /** showPrivacyPage */
     privacy: 'Privacy',
+    /** docs/media.md: required whenever a stock photo is on the page (Dec 2026 redesign). */
+    imagery: 'Photos are illustrative stock images.',
   },
 
   notFound: {

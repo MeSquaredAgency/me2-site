@@ -228,8 +228,9 @@ if (!args.has('--static')) {
     for (const width of [375, 1280]) {
       const page = await open(width, { reducedMotion: 'reduce' });
       await page.evaluate(() => document.documentElement.classList.add('render-all'));
-      const lefts = await page.$$eval('#services .kicker, #services h2, #services .intro, #services .office', (els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
-      check(`Start here: one left edge at ${width}px`, lefts.length === 4 && lefts.every((l) => Math.abs(l - lefts[0]) <= 1), lefts.join(','));
+      // Dec 2026 redesign: on wide screens the intro answers the headline from the right column, so it is left out here.
+      const lefts = await page.$$eval('#services .kicker, #services h2, #services .office', (els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
+      check(`Start here: one left edge at ${width}px`, lefts.length === 3 && lefts.every((l) => Math.abs(l - lefts[0]) <= 1), lefts.join(','));
       await page.context().close();
     }
   });
@@ -270,8 +271,9 @@ if (!args.has('--static')) {
       await page.waitForTimeout(500);
       return page.$$eval('[data-pain-row]', (rs) => rs[1].classList.contains('is-on'));
     };
-    check('pain: row not lit while its line is low on the screen (72%)', (await at(0.72)) === false);
-    check('pain: row lit once its line reaches the middle (45%)', (await at(0.45)) === true);
+    // Dec 2026 redesign: rows ease in as they arrive on screen (no more lighting at the middle).
+    check('pain: row still waiting while below the screen', (await at(1.3)) === false);
+    check('pain: row shown once on screen (45%)', (await at(0.45)) === true);
     await page.context().close();
     const phone = await open(375, { reducedMotion: 'reduce' });
     const broken = await phone.$$eval('[data-pain] .who', (els) => els.filter((e) => e.getClientRects().length !== 1).map((e) => e.closest('.stamp').textContent.trim()));

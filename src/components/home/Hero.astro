@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import EnquireLink from '../EnquireLink.astro';
+import { fill, flags } from '../../config';
+import { content } from '../../content/site';
+import { photo } from './photos';
+const c = content.home.hero;
+const [first, second] = c.h1.split(/(?<=\.)\s+/);
+---
+<!--
+  The hero: a business owner at work, full bleed, and the promise over it. Under the promise, a row of things to hand
+  over: each opens the enquiry form already labelled with that topic (or, without JavaScript, jumps to the form).
+-->
+<section class="hero on-dark" aria-labelledby="hero-title">
+  <div class="bg" aria-hidden="true" data-slides>
+    {c.slides.map((sl, i) => (
+      <Image src={photo(sl.photo)} alt="" widths={[750, 1200, 1800, 2400]} sizes="(max-width: 639px) 190vw, 100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} class:list={['bg-img', { 'is-on': i === 0 }]} style={`object-position:${sl.position}`} data-slide data-label={sl.label} />
+    ))}
+  </div>
+  <div class="slides-ui">
+  <p class="slide-label" aria-hidden="true" data-slide-label>{c.slides[0].label}</p>
+  <button type="button" class="slides-toggle" data-slides-toggle aria-pressed="false" data-pause={c.pause} data-play={c.play} hidden>
+    <span class="sr-only" data-slides-label>{c.pause}</span>
+    <span class="bars" aria-hidden="true"></span>
+    <span class="dots" aria-hidden="true">{c.slides.map((_, i) => <i class:list={{ 'is-on': i === 0 }} data-slide-dot></i>)}</span>
+  </button>
+  </div>
+  <div class="wrap inner">
+    <h1 id="hero-title"><span class="l1">{first}</span> <em class="l2">{second}</em></h1>
+    <p class="sub">{fill(c.sub)}</p>
+    {flags.enableContactForm && (
+      <div class="pick" role="group" aria-labelledby="pick-label">
+        <p id="pick-label" class="pick-label">{c.pickLabel}</p>
+        <ul class="pick-list">
+          {c.picks.map((p) => <li><EnquireLink topic={p.topic} source="hero" class="pick-btn">{p.label}<svg class="pick-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" /></svg></EnquireLink></li>)}
+        </ul>
+      </div>
+    )}
+    {flags.showLocations && <p class="location">{c.location}</p>}
+  </div>
+</section>
+
+<script>
+  // The hero photos cross-fade from one business owner to the next every few seconds. Still with reduced motion;
+  // the button pauses and restarts them (WCAG 2.2.2). Without JavaScript the first photo simply stays.
+  const root = document.querySelector<HTMLElement>('[data-slides]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-slides-toggle]');
+  if (root && btn && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...btn.querySelectorAll<HTMLElement>('[data-slide-dot]')];
+    const label = btn.querySelector<HTMLElement>('[data-slides-label]')!;
+    const caption = document.querySelector<HTMLElement>('[data-slide-label]');
+    let i = 0;
+    let timer = 0;
+    // Held while the enquiry form (or any dialog) is open, so the page behind it keeps still.
+    const go = () => {
+      if (document.querySelector('dialog[open]')) return;
+      slides[i].classList.remove('is-on'); dots[i]?.classList.remove('is-on');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('is-on'); dots[i]?.classList.add('is-on');
+      if (caption) caption.textContent = slides[i].dataset.label ?? '';
+    };
+    const play = () => { timer = window.setInterval(go, 5500); btn.setAttribute('aria-pressed', 'false'); label.textContent = btn.dataset.pause!; btn.classList.remove('is-paused'); };
+    const pause = () => { clearInterval(timer); btn.setAttribute('aria-pressed', 'true'); label.textContent = btn.dataset.play!; btn.classList.add('is-paused'); };
+    btn.hidden = false;
+    btn.addEventListener('click', () => (btn.classList.contains('is-paused') ? play() : pause()));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else if (!btn.classList.contains('is-paused')) { clearInterval(timer); play(); } });
+    play();
+  }
+</script>
+
+<style>
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: clip; isolation: isolate; }
+  .bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .bg :global(.bg-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1600ms var(--ease); }
+  .bg :global(.bg-img.is-on) { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bg :global(.bg-img) { transform: scale(1.06); transition: opacity 1600ms var(--ease), transform 7000ms linear; }
+    .bg :global(.bg-img.is-on) { transform: scale(1); }
+  }
+  .bg::after { z-index: 1; }
+  /* Pause / play, with a dot per photo. */
+  .slides-ui { position: absolute; right: var(--gutter); bottom: clamp(40px, 7vh, 72px); z-index: 2; display: flex; align-items: center; gap: 14px; }
+  .slide-label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgb(18 29 40 / 0.5); color: #fffdf9; font-size: 0.95rem; font-weight: 500; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .slide-label::before { content: ''; width: 18px; height: 1px; background: var(--color-coral); }
+  .slides-toggle {
+    display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
+    background: rgb(18 29 40 / 0.5); color: var(--color-mist); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .slides-toggle[hidden] { display: none; }
+  .slides-toggle:focus-visible { outline-color: var(--color-mist); }
+  .bars { width: 10px; height: 12px; border-inline: 3px solid currentColor; box-sizing: border-box; }
+  .slides-toggle.is-paused .bars { border: 0; width: 0; height: 0; border-left: 10px solid currentColor; border-block: 6px solid transparent; }
+  .dots { display: inline-flex; gap: 6px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(244 239 231 / 0.4); transition: background-color 400ms var(--ease), transform 400ms var(--ease); }
+  .dots i.is-on { background: var(--color-coral); transform: scale(1.2); }
+  .bg::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgb(18 29 40 / 0.8) 0, rgb(18 29 40 / 0.45) 110px, transparent 220px),
+      linear-gradient(90deg, rgb(18 29 40 / 0.9) 0%, rgb(18 29 40 / 0.62) 45%, rgb(18 29 40 / 0.12) 80%),
+      linear-gradient(0deg, rgb(18 29 40 / 0.85) 0%, transparent 45%);
+  }
+  .inner { padding-top: 160px; padding-bottom: clamp(40px, 7vh, 72px); }
+  h1 { font-size: clamp(3.2rem, 7.4vw, 8.4rem); line-height: 0.98; letter-spacing: -0.02em; max-width: 11em; color: #fffdf9; }
+  .l1, .l2 { display: block; }
+  .sub { margin-top: 28px; max-width: 44ch; font-size: clamp(1.05rem, 1.3vw, 1.25rem); line-height: 1.6; color: var(--color-mist); }
+
+  /* The row of things to hand over, like a search bar for the back office. */
+  .pick { margin-top: clamp(40px, 6vh, 64px); width: fit-content; max-width: 100%; padding: 20px; background: rgb(18 29 40 / 0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgb(244 239 231 / 0.16); border-radius: 4px; }
+  .pick-label { font-size: 0.9rem; font-weight: 500; color: var(--color-mist); }
+  .pick-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pick-list :global(.pick-btn) {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px 0 18px; border-radius: 3px;
+    font-weight: 500; font-size: 0.95rem; text-decoration: none; color: var(--color-mist);
+    box-shadow: inset 0 0 0 1px rgb(244 239 231 / 0.3); transition: background-color 300ms var(--ease), color 300ms var(--ease), box-shadow 300ms var(--ease);
+  }
+  /* The arrow says each one opens the form; it leans in on hover. */
+  .pick-list :global(.pick-arrow) { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; transition: transform 400ms var(--ease-out), opacity 300ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) {
+    .pick-list :global(.pick-btn:hover) { background: var(--color-mist); color: var(--color-abyss); box-shadow: none; }
+    .pick-list :global(.pick-btn:hover .pick-arrow) { transform: translateX(3px); opacity: 1; }
+  }
+  .pick :global(:focus-visible) { outline-color: var(--color-mist); }
+  .location { margin-top: 24px; font-size: var(--text-small); color: var(--color-mist); opacity: 0.85; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .l1, .l2, .sub, .pick { animation: rise 1200ms var(--ease-out) both; }
+    .l1 { animation-delay: 100ms; } .l2 { animation-delay: 220ms; } .sub { animation-delay: 340ms; } .pick { animation-delay: 460ms; }
+  }
+  @keyframes settle { from { transform: scale(1.06); } }
+  @keyframes rise { from { transform: translateY(18px); opacity: 0.3; } }
+
+  @media (max-width: 639px) {
+    .hero { min-height: 0; }
+    .inner { padding-top: 46vh; }
+    .hero { background: var(--color-abyss); }
+    .bg { inset: 0 0 auto; height: 66svh; }
+    /* The caption sits at the foot of the photo, just above the heading, clear of the owner's face. */
+    .slides-ui { top: calc(46vh - 64px); bottom: auto; left: var(--gutter); right: auto; }
+    .bg::after { background: linear-gradient(0deg, var(--color-abyss) 0%, rgb(18 29 40 / 0.55) 35%, rgb(18 29 40 / 0.15) 70%, rgb(18 29 40 / 0.35) 100%); }
+    h1 { font-size: clamp(2.8rem, 12.6vw, 4.2rem); }
+    .pick { padding: 16px; margin-inline: calc(-1 * 4px); }
+    .pick-list :global(.pick-btn) { min-height: 44px; padding: 0 14px; font-size: 0.9rem; }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { fill } from '../../config';
+import { content } from '../../content/site';
+const c = content.home.work;
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/work/*.png', { eager: true });
+const items = content.work.items
+  .filter((p) => p.confirmed)
+  .map((p) => ({ ...p, wide: p.shots.find((s) => s.kind === 'wide'), phone: p.shots.find((s) => s.kind === 'phone') }))
+  .map((p) => ({ ...p, img: p.wide && images[`../../assets/work/${p.wide.file}.png`]?.default, phoneImg: p.phone && images[`../../assets/work/${p.phone.file}.png`]?.default }))
+  .filter((p) => p.img);
+---
+<!-- Selected work: each site as it really looks, a computer and a phone, with what we did. -->
+<section id="work" class="work on-dark render-later" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="work-title">{c.h2}</h2>
+    </div>
+    <ul class="cases">
+      {items.map((p, i) => (
+        <li class:list={['case', { lead: i === 0 }]}>
+          <a href={p.url} class="case-link" target="_blank" rel="noopener">
+            <span class="shot">
+              <Image src={p.img!} alt={fill(p.wide!.alt)} widths={[640, 960, 1400, 1920]} sizes={i === 0 ? '(min-width: 1000px) 70vw, 100vw' : '(min-width: 900px) 46vw, 100vw'} class="shot-img" />
+              {p.phoneImg && <span class="phone"><Image src={p.phoneImg} alt={fill(p.phone!.alt)} widths={[240, 400]} sizes="200px" class="phone-img" /></span>}
+            </span>
+            <span class="meta">
+              <span class="name">{fill(p.name)}</span>
+              <span class="what">{fill(p.what)}</span>
+              <span class="facts">{p.services.join(' and ')} · {p.year}</span>
+              <span class="visit">{fill(p.linkText)}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .work { padding-block: var(--section-y); }
+  .head { display: grid; justify-items: start; gap: 22px; margin-bottom: clamp(48px, 6vw, 80px); }
+  .head h2 { max-width: 13ch; color: #fffdf9; }
+  .cases { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(56px, 6vw, 88px) clamp(32px, 4vw, 64px); }
+  .case-link { display: grid; gap: 24px; color: var(--color-mist); text-decoration: none; }
+  .shot { position: relative; display: block; }
+  .shot :global(.shot-img) { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8); transition: transform 1000ms var(--ease-out); }
+  .phone { position: absolute; right: clamp(12px, 3%, 40px); bottom: -28px; width: clamp(90px, 18%, 190px); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 50px -16px rgb(0 0 0 / 0.75), 0 0 0 4px #0b1118; }
+  .phone :global(.phone-img) { width: 100%; height: auto; display: block; }
+  .meta { display: grid; gap: 8px; padding-right: 22%; }
+  .name { font-family: var(--font-serif); font-size: clamp(2rem, 3vw, 3rem); line-height: 1.02; color: #fffdf9; }
+  .what { color: var(--color-haze); line-height: 1.55; max-width: 56ch; }
+  .facts { font-size: 0.85rem; color: var(--color-haze); }
+  .visit { justify-self: start; margin-top: 6px; font-weight: 560; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+  @media (hover: hover) and (pointer: fine) { .case-link:hover :global(.shot-img) { transform: translateY(-4px); } }
+  @media (min-width: 900px) {
+    .cases { grid-template-columns: 1fr 1fr; }
+    .case.lead { grid-column: 1 / -1; }
+    .case.lead .case-link { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); align-items: end; column-gap: clamp(32px, 4vw, 72px); }
+    .case.lead .meta { padding-right: 0; }
+  }
+</style>
