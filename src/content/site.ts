@@ -294,13 +294,13 @@ export const content = {
       ],
       location: 'Our team is based in Phnom Penh, Cambodia.',
       photoAlt: 'A business owner sitting on the edge of a desk in his studio.',
-      /** EC, 9 Dec 2026: the hero cycles through different business owners; "less manual labour vibes", so offices, shops, studios and clinics. Illustrative stock (docs/media.md). */
+      /** EC, 9 Dec 2026: the hero cycles through different business owners; "less manual labour vibes"; then "how am I supposed to know that they're business owners?", so each is plainly in their own premises and labelled with the kind of business. Illustrative stock (docs/media.md). */
       slides: [
-        { photo: 'designer', position: '60% 12%' },
-        { photo: 'boutique', position: '70% 25%' },
-        { photo: 'bakery', position: '62% 40%' },
-        { photo: 'florist', position: '58% 50%' },
-        { photo: 'studio-owner', position: '50% 25%' },
+        { photo: 'cafe-owner', position: '70% 30%', label: 'Café owner' },
+        { photo: 'shop-owner', position: '66% 25%', label: 'Shop owner' },
+        { photo: 'salon-owner', position: '75% 30%', label: 'Salon owner' },
+        { photo: 'restaurant-owner', position: '70% 30%', label: 'Restaurant owner' },
+        { photo: 'gym-owner', position: '80% 20%', label: 'Gym owner' },
       ],
       pause: 'Pause the photos',
       play: 'Play the photos',

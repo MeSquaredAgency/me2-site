@@ -22,10 +22,10 @@ const areas = content.offer.office.areas;
 const chat = content.hero.chat;
 const ch = h.c.chapters;
 const strip = [
-  { photo: 'boutique', alt: 'A boutique owner in her shop.' },
-  { photo: 'barista', alt: 'A barista behind a coffee machine.' },
-  { photo: 'designer', alt: 'A business owner in his studio.' },
-  { photo: 'florist', alt: 'A florist at work in her shop.' },
+  { photo: 'cafe-owner', label: 'Café owner', alt: 'A café owner behind her counter, taking a payment from a customer.' },
+  { photo: 'gym-owner', label: 'Gym owner', alt: 'A gym owner standing, arms folded, in his gym.' },
+  { photo: 'pharmacist', label: 'Pharmacy owner', alt: 'A pharmacist reaching for a box on the shelves of her pharmacy.' },
+  { photo: 'salon-owner', label: 'Salon owner', alt: 'A salon owner standing in the middle of her salon, scissors in hand.' },
 ];
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -46,7 +46,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
           </div>
           <ul class="strip">
             {strip.map((s, i) => (
-              <li class={`s s${i}`}><Image src={photo(s.photo)} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 30vw, 60vw" loading={i < 2 ? 'eager' : 'lazy'} class="s-img" /></li>
+              <li class={`s s${i}`}><Image src={photo(s.photo)} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 30vw, 60vw" loading={i < 2 ? 'eager' : 'lazy'} class="s-img" /><span class="s-label">{s.label}</span></li>
             ))}
           </ul>
           {flags.showLocations && <p class="location">{h.hero.location}</p>}
@@ -196,7 +196,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
   .hero :global(:focus-visible) { outline-color: var(--color-mist); }
   .strip { list-style: none; margin: clamp(48px, 6vw, 88px) calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 0.9fr; gap: clamp(10px, 1.2vw, 20px); height: clamp(240px, 36vw, 520px); }
-  .s { overflow: hidden; border-radius: clamp(16px, 2vw, 28px); background: var(--color-abyss-2); }
+  .s-label { position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; background: rgb(18 29 40 / 0.72); color: #fffdf9; font-size: 0.9rem; font-weight: 600; }
+  .s { position: relative; overflow: hidden; border-radius: clamp(16px, 2vw, 28px); background: var(--color-abyss-2); }
   .s :global(.s-img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .location { margin-top: 24px; font-size: var(--text-small); color: var(--color-haze); }
   @media (prefers-reduced-motion: no-preference) {

@@ -21,11 +21,11 @@ const [first, second] = h.hero.h1.split(/(?<=\.)\s+/);
 const areas = content.offer.office.areas;
 const chat = content.hero.chat;
 const gallery = [
-  { photo: 'florist', alt: 'A florist at work in her shop.' },
-  { photo: 'studio-owner', alt: 'A business owner in his studio.' },
-  { photo: 'bakery', alt: 'A baker behind a counter full of pastries.' },
-  { photo: 'consultant', alt: 'A business owner standing in her office.' },
-  { photo: 'barista', alt: 'A barista behind a coffee machine.' },
+  { photo: 'restaurant-owner', label: 'Restaurant owner', alt: 'A restaurant owner in an apron, arms folded, in front of her bar.' },
+  { photo: 'plant-shop-owner', label: 'Plant shop owner', alt: 'A plant shop owner smiling among the plants in her shop.' },
+  { photo: 'clinic-owner', label: 'Clinic owner', alt: 'A clinic owner leaning on her reception desk.' },
+  { photo: 'shop-owner', label: 'Shop owner', alt: 'A shop owner standing, arms folded, in the middle of his shop.' },
+  { photo: 'gift-shop-owner', label: 'Gift shop owner', alt: 'A gift shop owner standing in front of her shelves.' },
 ];
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -45,7 +45,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       </div>
       <ul class="gallery" aria-label={h.b.galleryNote}>
         {gallery.map((g, i) => (
-          <li class={`g g${i}`}><Image src={photo(g.photo)} alt={g.alt} widths={[400, 640, 900]} sizes="(min-width: 900px) 20vw, 45vw" loading={i < 3 ? 'eager' : 'lazy'} class="g-img" /></li>
+          <li class={`g g${i}`}><figure><div class="g-frame"><Image src={photo(g.photo)} alt={g.alt} widths={[400, 640, 900]} sizes="(min-width: 900px) 20vw, 45vw" loading={i < 3 ? 'eager' : 'lazy'} class="g-img" /></div><figcaption>{g.label}</figcaption></figure></li>
         ))}
       </ul>
       {flags.showLocations && <p class="wrap location">{h.hero.location}</p>}
@@ -202,10 +202,12 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .sub { margin-top: 28px; max-width: 46ch; font-size: clamp(1.05rem, 1.3vw, 1.25rem); line-height: 1.6; color: var(--color-slate); }
   .actions { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 32px; }
   .gallery { list-style: none; margin: clamp(56px, 7vw, 104px) 0 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(10px, 1.4vw, 24px); align-items: end; }
-  .g { overflow: hidden; border-radius: 999px 999px 2px 2px; background: var(--color-paper-2); }
-  .g0, .g4 { aspect-ratio: 3 / 4; }
-  .g1, .g3 { aspect-ratio: 3 / 4.6; }
-  .g2 { aspect-ratio: 3 / 5.2; }
+  .g figure { margin: 0; }
+  .g-frame { overflow: hidden; border-radius: 999px 999px 2px 2px; background: var(--color-paper-2); }
+  .g0 .g-frame, .g4 .g-frame { aspect-ratio: 3 / 4; }
+  .g1 .g-frame, .g3 .g-frame { aspect-ratio: 3 / 4.6; }
+  .g2 .g-frame { aspect-ratio: 3 / 5.2; }
+  .g figcaption { margin-top: 14px; text-align: center; font-size: 0.95rem; font-weight: 500; color: var(--color-ink); }
   .g :global(.g-img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .location { margin-top: 28px; text-align: center; font-size: var(--text-small); color: var(--color-slate); }
   @media (prefers-reduced-motion: no-preference) {

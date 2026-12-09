@@ -14,14 +14,17 @@ const [first, second] = c.h1.split(/(?<=\.)\s+/);
 <section class="hero on-dark" aria-labelledby="hero-title">
   <div class="bg" aria-hidden="true" data-slides>
     {c.slides.map((sl, i) => (
-      <Image src={photo(sl.photo)} alt="" widths={[750, 1200, 1800, 2400]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} class:list={['bg-img', { 'is-on': i === 0 }]} style={`object-position:${sl.position}`} data-slide />
+      <Image src={photo(sl.photo)} alt="" widths={[750, 1200, 1800, 2400]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} class:list={['bg-img', { 'is-on': i === 0 }]} style={`object-position:${sl.position}`} data-slide data-label={sl.label} />
     ))}
   </div>
+  <div class="slides-ui">
+  <p class="slide-label" aria-hidden="true" data-slide-label>{c.slides[0].label}</p>
   <button type="button" class="slides-toggle" data-slides-toggle aria-pressed="false" data-pause={c.pause} data-play={c.play} hidden>
     <span class="sr-only" data-slides-label>{c.pause}</span>
     <span class="bars" aria-hidden="true"></span>
     <span class="dots" aria-hidden="true">{c.slides.map((_, i) => <i class:list={{ 'is-on': i === 0 }} data-slide-dot></i>)}</span>
   </button>
+  </div>
   <div class="wrap inner">
     <p class="eyebrow">{c.eyebrow}</p>
     <h1 id="hero-title"><span class="l1">{first}</span> <em class="l2">{second}</em></h1>
@@ -47,12 +50,14 @@ const [first, second] = c.h1.split(/(?<=\.)\s+/);
     const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
     const dots = [...btn.querySelectorAll<HTMLElement>('[data-slide-dot]')];
     const label = btn.querySelector<HTMLElement>('[data-slides-label]')!;
+    const caption = document.querySelector<HTMLElement>('[data-slide-label]');
     let i = 0;
     let timer = 0;
     const go = () => {
       slides[i].classList.remove('is-on'); dots[i]?.classList.remove('is-on');
       i = (i + 1) % slides.length;
       slides[i].classList.add('is-on'); dots[i]?.classList.add('is-on');
+      if (caption) caption.textContent = slides[i].dataset.label ?? '';
     };
     const play = () => { timer = window.setInterval(go, 5500); btn.setAttribute('aria-pressed', 'false'); label.textContent = btn.dataset.pause!; btn.classList.remove('is-paused'); };
     const pause = () => { clearInterval(timer); btn.setAttribute('aria-pressed', 'true'); label.textContent = btn.dataset.play!; btn.classList.add('is-paused'); };
@@ -74,8 +79,10 @@ const [first, second] = c.h1.split(/(?<=\.)\s+/);
   }
   .bg::after { z-index: 1; }
   /* Pause / play, with a dot per photo. */
+  .slides-ui { position: absolute; right: var(--gutter); bottom: clamp(40px, 7vh, 72px); z-index: 2; display: flex; align-items: center; gap: 14px; }
+  .slide-label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgb(18 29 40 / 0.5); color: #fffdf9; font-size: 0.95rem; font-weight: 500; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .slide-label::before { content: ''; width: 18px; height: 1px; background: var(--color-coral); }
   .slides-toggle {
-    position: absolute; right: var(--gutter); bottom: clamp(40px, 7vh, 72px); z-index: 2;
     display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
     background: rgb(18 29 40 / 0.5); color: var(--color-mist); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
@@ -128,7 +135,7 @@ const [first, second] = c.h1.split(/(?<=\.)\s+/);
     .inner { padding-top: 46vh; }
     .hero { background: var(--color-abyss); }
     .bg { inset: 0 0 auto; height: 66svh; }
-    .slides-toggle { top: 84px; bottom: auto; }
+    .slides-ui { top: 84px; bottom: auto; }
     .bg::after { background: linear-gradient(0deg, var(--color-abyss) 0%, rgb(18 29 40 / 0.55) 35%, rgb(18 29 40 / 0.15) 70%, rgb(18 29 40 / 0.35) 100%); }
     h1 { font-size: clamp(2.8rem, 12.6vw, 4.2rem); }
     .pick { padding: 16px; margin-inline: calc(-1 * 4px); }
