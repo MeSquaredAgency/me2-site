@@ -11,8 +11,9 @@ const c = content.how;
       <p class="lede intro">{c.intro}</p>
     </div>
     <ul class="items">
-      {c.items.map((it) => (
+      {c.items.map((it, i) => (
         <li class="item">
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="title">{it.title}</h3>
           <p class="body">{fill(it.body)}</p>
         </li>
@@ -39,16 +40,21 @@ const c = content.how;
   .intro { max-width: 46ch; color: var(--color-slate); }
   .items { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--color-line); }
   .item { display: grid; gap: 14px; align-content: start; padding: 36px 0 44px; border-bottom: 1px solid var(--color-line); }
-  .title { font-size: clamp(1.6rem, 2.6vw, 2.6rem); font-weight: 520; font-stretch: 90%; letter-spacing: -0.035em; line-height: 1.05; max-width: 18ch; text-wrap: balance; }
+  .num { font-size: 0.78rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--color-coral-deep); }
+  .title { font-family: var(--font-serif); font-size: clamp(1.9rem, 2.8vw, 2.8rem); font-weight: 400; letter-spacing: -0.012em; line-height: 1.05; max-width: 18ch; text-wrap: balance; }
   .body { color: var(--color-slate); max-width: 44ch; font-size: 1.08rem; }
   /* The founder's note: their words in the display face, signed, after the promises. */
   .founder { margin: clamp(72px, 9vw, 128px) 0 0; display: grid; justify-items: start; gap: 28px; }
-  .note { margin: 0; display: grid; gap: 0.7em; max-width: 30ch; font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 480; font-stretch: 92%; line-height: 1.18; letter-spacing: -0.025em; color: var(--color-ink); }
+  .note { margin: 0; display: grid; gap: 0.7em; max-width: 30ch; font-family: var(--font-serif); font-size: clamp(1.7rem, 2.8vw, 2.6rem); font-weight: 400; line-height: 1.18; letter-spacing: -0.01em; color: var(--color-ink); }
   .sig { color: var(--color-slate); }
   .sig-name { color: var(--color-ink); font-weight: 560; }
   @media (min-width: 1000px) {
+    /* The headline on the left, the introduction answering it on the right, on the headline's last line. */
+    .head { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: clamp(48px, 6vw, 112px); align-items: end; }
+    .head :is(.kicker, h2) { grid-column: 1; }
+    .head .intro { grid-column: 2; grid-row: 2; padding-bottom: 0.4em; }
     .items { grid-template-columns: 1fr 1fr; column-gap: clamp(48px, 6vw, 112px); }
     /* Side by side, the titles and bodies line up across each pair, whatever the titles' length. */
-    .item { grid-row: span 2; grid-template-rows: subgrid; padding: 44px 0 56px; }
+    .item { grid-row: span 3; grid-template-rows: subgrid; padding: 44px 0 56px; }
   }
 </style>

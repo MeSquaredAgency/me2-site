@@ -47,6 +47,8 @@ export const content = {
     secondaryStart: 'See where to start',
     /** showLocations. EC, 19 Oct 2026: "Based in Phnom Penh". */
     location: 'Our team is based in Phnom Penh, Cambodia.',
+    /** The hero photo (Dec 2026 redesign): illustrative stock, a florist at work in her shop (Unsplash, Ellicia; docs/media.md). */
+    photoAlt: 'A florist at work behind the counter of her shop, surrounded by plants.',
     /**
      * The hero picture (EC, 21 Oct 2026: "It still looks entirely AI / computer based"): a sample conversation between
      * a business owner and their Me² person. Sample messages, labelled as such; no names, no faces, no real client.
@@ -104,6 +106,8 @@ export const content = {
     turn: '{SITE_NAME} takes all of it off your hands.',
     turnBody: "So you, your sales team and your front line can do what you're best at.",
     link: 'See where to start',
+    /** Beside the turn (Dec 2026 redesign): illustrative stock, a machinist in his workshop (Unsplash, Alev Takil; docs/media.md). */
+    photoAlt: 'A machinist standing in his workshop among lathes and tools.',
   },
 
   work: {
@@ -475,6 +479,8 @@ export const content = {
     careers: 'Careers',
     /** showPrivacyPage */
     privacy: 'Privacy',
+    /** docs/media.md: required whenever a stock photo is on the page (Dec 2026 redesign). */
+    imagery: 'Photos are illustrative stock images.',
   },
 
   notFound: {

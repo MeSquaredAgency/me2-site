@@ -15,16 +15,16 @@
     text-rendering: optimizeLegibility;
     font-kerning: normal;
   }
-  /* Display type: the same family, narrower and tighter as it gets bigger. */
+  /* Display type (Dec 2026 redesign): an editorial serif for headlines, set large and quiet; the sans carries every sentence. */
   h1, h2 {
-    font-family: var(--font-sans);
-    font-weight: 520;
-    font-stretch: var(--display-stretch);
+    font-family: var(--font-serif);
+    font-weight: 400;
     margin: 0;
     text-wrap: balance;
   }
-  h1 { font-size: clamp(3rem, 9vw, 10.5rem); line-height: 0.9; letter-spacing: -0.045em; }
-  h2 { font-size: clamp(2.5rem, 5.6vw, 6rem); line-height: 0.96; letter-spacing: -0.04em; }
+  h1 { font-size: clamp(3rem, 8vw, 9rem); line-height: 0.98; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(2.5rem, 5vw, 5.25rem); line-height: 1.02; letter-spacing: -0.015em; }
+  h1 em, h2 em { font-style: italic; }
   h3 { font-family: var(--font-sans); font-weight: 560; margin: 0; font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.015em; }
   p { margin: 0; text-wrap: pretty; }
   a { color: inherit; }
@@ -45,42 +45,7 @@
   .on-paper { background: var(--color-paper); color: var(--color-ink); }
   .on-paper :focus-visible { outline-color: var(--color-ink); }
 
-  /*
-   * Depth (EC, 8 Nov 2026: the flat "block of colour" didn't read as tech). Every section sits on a faint grid of
-   * squares, the brand's own unit, faded out where the words start, and the dark sections are lit by a slow drift of
-   * the logo's coral and navy. Everything is paint and transform only: no images, no scripts; still with reduced motion.
-   */
-  section.on-dark, footer.on-dark, section.on-paper { position: relative; isolation: isolate; overflow: clip; }
-  section.on-dark::before, footer.on-dark::before, section.on-paper::before {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    --grid-line: rgb(244 239 231 / 0.085);
-    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: var(--grid) var(--grid);
-    background-position: calc(var(--gutter) - 1px) 0;
-    /* Clear where the words sit (left of centre), full at the edges and on the right. */
-    mask-image: radial-gradient(70% 85% at 18% 50%, transparent 28%, #000 100%);
-    -webkit-mask-image: radial-gradient(70% 85% at 18% 50%, transparent 28%, #000 100%);
-  }
-  section.on-paper::before { --grid-line: rgb(27 35 44 / 0.1); }
-  /* The light: coral and navy, drifting across each dark section. The close keeps its own, larger light. */
-  section.on-dark:not(.contact)::after {
-    content: ''; position: absolute; z-index: -1; pointer-events: none;
-    width: max(90vmax, 900px); aspect-ratio: 1; left: 60%; top: 10%;
-    background: radial-gradient(closest-side, rgb(var(--glow) / 0.2), rgb(27 56 83 / 0.42) 38%, transparent 70%);
-    transform: translate(-50%, -50%);
-  }
-  /* Paper sections: a soft warm highlight at the top left, so the light reads as coming from one place. */
-  section.on-paper::after {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(70% 60% at 0% 0%, rgb(255 253 249 / 0.75), transparent 70%), radial-gradient(50% 45% at 100% 100%, rgb(var(--glow) / 0.07), transparent 70%);
-  }
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1000px) {
-    section.on-dark:not(.contact)::after { animation: ambient 34s var(--ease) infinite alternate; }
-  }
-  @keyframes ambient {
-    from { transform: translate(-62%, -58%) scale(1); }
-    to { transform: translate(-32%, -30%) scale(1.18); }
-  }
+  section.on-dark, footer.on-dark, section.on-paper { position: relative; isolation: isolate; }
 
   /* Sections below the first screens are only laid out near the screen (faster phones). */
   .render-later { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
@@ -88,37 +53,43 @@
 
   /* Section heads: a short name for the section and a headline. The name is plain words, sentence case. */
   .kicker {
-    display: inline-flex; align-items: center; gap: 12px;
-    font-size: 0.95rem; font-weight: 500; letter-spacing: -0.005em; color: var(--color-haze);
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em; color: var(--color-haze);
   }
-  .kicker::before { content: ''; width: 8px; height: 8px; background: var(--color-coral); flex: none; }
+  .kicker::before { content: ''; width: 32px; height: 1px; background: var(--color-coral); flex: none; }
   .on-paper .kicker { color: var(--color-slate); }
   .on-paper .kicker::before { background: var(--color-coral-deep); }
 
   .lede { font-size: clamp(1.1rem, 1.35vw, 1.3rem); line-height: 1.55; color: var(--color-haze); max-width: 44ch; }
   .on-paper .lede { color: var(--color-slate); }
 
-  /* Buttons. The main action is a solid pill with a small square that slides on hover. */
+  /* Buttons: crisp, squared-off and quiet, with an arrow that steps forward on hover. */
   .btn {
     position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px;
-    min-height: 54px; padding: 0 26px 0 28px; border-radius: 999px;
-    font-family: var(--font-sans); font-weight: 560; font-size: 1rem; letter-spacing: -0.005em;
+    min-height: 54px; padding: 0 26px; border-radius: 3px;
+    font-family: var(--font-sans); font-weight: 560; font-size: 0.98rem; letter-spacing: 0;
     text-decoration: none; white-space: nowrap; border: 1px solid transparent; overflow: hidden; isolation: isolate;
-    transition: color 450ms var(--ease-out), border-color 450ms var(--ease-out), background-color 450ms var(--ease-out);
+    transition: color 400ms var(--ease-out), border-color 400ms var(--ease-out), background-color 400ms var(--ease-out);
   }
-  .btn-lg { min-height: 58px; padding: 0 30px 0 26px; font-size: 1.05rem; }
-  .btn .dot { width: 8px; height: 8px; background: var(--color-coral); flex: none; transition: transform 450ms var(--ease-out); }
+  .btn::after {
+    content: ''; width: 15px; height: 10px; flex: none; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 10'%3E%3Cpath d='M0 5h13M9 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 10'%3E%3Cpath d='M0 5h13M9 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 400ms var(--ease-out);
+  }
+  .btn-lg { min-height: 58px; padding: 0 30px; font-size: 1.02rem; }
+  /* The old square marker: the arrow replaces it. */
+  .btn .dot { display: none; }
   .btn-light { background: var(--color-mist); color: var(--color-abyss); }
-  .btn-light .dot { background: var(--color-coral-deep); }
   .btn-dark { background: var(--color-abyss); color: var(--color-mist); }
-  .btn-line { border-color: rgb(244 239 231 / 0.3); color: var(--color-mist); }
-  .on-paper .btn-line { border-color: var(--color-line); color: var(--color-ink); }
+  .btn-line { border-color: rgb(244 239 231 / 0.35); color: var(--color-mist); }
+  .on-paper .btn-line { border-color: rgb(27 35 44 / 0.35); color: var(--color-ink); }
   @media (hover: hover) and (pointer: fine) {
     .btn-light:hover { background: #fff; }
     .btn-dark:hover { background: var(--color-navy); }
     .btn-line:hover { border-color: var(--color-mist); }
     .on-paper .btn-line:hover { border-color: var(--color-ink); }
-    .btn:hover .dot { transform: rotate(90deg) scale(1.25); }
+    .btn:hover::after { transform: translateX(4px); }
   }
   @media (max-width: 420px) { .btn { white-space: normal; text-align: center; padding-block: 12px; } }
 

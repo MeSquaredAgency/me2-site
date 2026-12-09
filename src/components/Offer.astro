@@ -24,7 +24,7 @@ const onePrice = price(c.one.price);
     </div>
 
     <!-- The whole back office: people backed by AI, on dark glass like the mark. -->
-    <article class="office on-dark" aria-labelledby="office-title">
+    <article class="office" aria-labelledby="office-title">
       <div class="office-top">
         <div>
           <h3 id="office-title" class="tier">{keep(c.office.name)}</h3>
@@ -35,14 +35,14 @@ const onePrice = price(c.one.price);
         <p class="body">{fill(c.office.body)}</p>
       </div>
       <ul class="areas">
-        {c.office.areas.map((a) => (
-          <li><span class="area"><a href={a.href} class="tlink">{a.name}</a></span><span class="area-eg">{a.example}</span></li>
+        {c.office.areas.map((a, i) => (
+          <li><span class="area-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="area"><a href={a.href} class="tlink">{a.name}</a></span><span class="area-eg">{a.example}</span></li>
         ))}
       </ul>
       <p class="coming">{c.office.coming}</p>
       <div class="office-foot">
-        <p class="process"><span class="sq" aria-hidden="true"></span>{c.office.process}</p>
-        <EnquireLink topic={c.office.topic} source="start-here" class="btn btn-light"><span class="dot" aria-hidden="true"></span>{c.office.button}</EnquireLink>
+        <p class="process">{c.office.process}</p>
+        <EnquireLink topic={c.office.topic} source="start-here" class="btn btn-dark"><span class="dot" aria-hidden="true"></span>{c.office.button}</EnquireLink>
       </div>
     </article>
 
@@ -73,72 +73,59 @@ const onePrice = price(c.one.price);
 </section>
 
 <style>
+  /* Start here (Dec 2026 redesign): an editorial menu, not cards. Hairlines, numbers and a serif carry the order. */
   .offer { padding-block: var(--section-y); }
-  .head { display: grid; justify-items: start; gap: 24px; margin-bottom: clamp(48px, 6vw, 88px); }
-  .head h2 { max-width: 22ch; text-wrap: balance; }
-  .intro { max-width: 52ch; }
+  .head { display: grid; justify-items: start; gap: 24px; margin-bottom: clamp(56px, 7vw, 104px); }
+  .head h2 { max-width: 16ch; }
+  .intro { max-width: 50ch; }
 
-  .tier { font-size: clamp(2.2rem, 3.6vw, 3.6rem); font-weight: 520; font-stretch: 88%; letter-spacing: -0.045em; line-height: 0.95; }
-  .tier-sm { font-size: clamp(1.8rem, 2.6vw, 2.6rem); }
-  .price { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 1rem; color: var(--color-slate); }
-  .figure { font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 560; font-stretch: 90%; letter-spacing: -0.04em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
-  .figure-words { font-size: clamp(1.5rem, 2.2vw, 2rem); }
-  .body { margin-top: 18px; max-width: 46ch; font-size: 1.08rem; line-height: 1.6; color: var(--color-slate); }
+  .tier { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.2rem, 3.6vw, 3.6rem); letter-spacing: -0.015em; line-height: 1.02; }
+  .tier-sm { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
+  .price { margin-top: 14px; font-size: 0.95rem; color: var(--color-slate); }
+  .figure { font-weight: 500; color: var(--color-coral-deep); }
+  .body { margin-top: 18px; max-width: 46ch; font-size: 1.06rem; line-height: 1.65; color: var(--color-slate); }
 
   /* ---- The whole back office ---- */
-  .office {
-    position: relative; overflow: hidden; isolation: isolate; border-radius: 18px; padding: clamp(28px, 4vw, 56px);
-    background: radial-gradient(70% 60% at 100% 0%, rgb(var(--glow) / 0.2), transparent 70%), linear-gradient(160deg, #10202f, var(--color-abyss) 70%);
-    box-shadow: 0 40px 80px -30px rgb(18 29 40 / 0.5);
-  }
-  .office::after {
-    content: ''; position: absolute; top: 28px; right: 28px; width: 14px; height: 14px; background: var(--color-coral);
-    box-shadow: 0 0 24px 4px rgb(var(--glow) / 0.55);
-  }
-  .office .price, .office .body { color: var(--color-haze); }
-  .office .figure { color: var(--color-mist); }
+  .office { padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--color-ink); }
   .office .body { margin-top: 0; }
-  .office .tier { padding-right: 32px; } /* clear of the glowing square */
   .office-top { display: grid; gap: 24px; }
-  /* Everything the team takes on: one row per area, the area and an example of the work. */
-  .areas { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; border-top: 1px solid var(--color-line-dark); }
-  .areas li { display: grid; gap: 4px; padding-block: 18px; border-bottom: 1px solid var(--color-line-dark); }
-  .area { font-size: 1.2rem; font-weight: 560; letter-spacing: -0.015em; color: var(--color-mist); }
-  .area-eg { color: var(--color-haze); line-height: 1.5; max-width: 52ch; }
-  .coming { margin-top: 18px; color: var(--color-haze); line-height: 1.5; }
-  .office-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 32px; }
-  /* Squares that mark a line of text sit on its first line, however many lines it wraps to. */
-  .process { display: inline-flex; align-items: flex-start; gap: 12px; max-width: 48ch; color: var(--color-haze); line-height: 1.5; }
-  .process .sq { width: 8px; height: 8px; flex: none; margin-top: calc(0.75em - 4px); background: var(--color-coral); }
-  .office :focus-visible { outline-color: var(--color-mist); }
+  .areas { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; border-top: 1px solid var(--color-line); }
+  .areas li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 6px 16px; padding-block: 22px; border-bottom: 1px solid var(--color-line); }
+  .area-num { grid-row: span 2; padding-top: 0.55em; font-size: 0.78rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--color-slate); }
+  .area { font-family: var(--font-serif); font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.15; color: var(--color-ink); }
+  .area :global(.tlink) { background-size: 0 1px; background-position: 100% 100%; }
+  @media (hover: hover) and (pointer: fine) { .area :global(.tlink:hover) { background-size: 100% 1px; background-position: 0 100%; } }
+  .area-eg { color: var(--color-slate); line-height: 1.55; max-width: 52ch; }
+  .coming { margin-top: 20px; color: var(--color-slate); line-height: 1.5; font-size: 0.95rem; }
+  .office-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 36px; }
+  .process { max-width: 48ch; color: var(--color-slate); line-height: 1.55; }
 
-  /* ---- One job and websites ---- */
-  .pair { display: grid; gap: 24px; margin-top: 24px; }
-  /* The button sits at the foot of each panel, so side-by-side panels end on the same line. */
-  .tier-panel { display: flex; flex-direction: column; align-items: flex-start; border-radius: 18px; padding: clamp(28px, 3.4vw, 48px); background: var(--color-paper-2); }
+  /* ---- An extra set of hands, and websites ---- */
+  .pair { display: grid; gap: 56px; margin-top: clamp(88px, 10vw, 144px); }
+  .tier-panel { display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--color-ink); }
   .panel-foot { margin-top: auto; padding-top: 32px; }
   .panel-main { width: 100%; }
   .includes { list-style: none; margin: 26px 0 0; padding: 0; width: 100%; max-width: 44ch; border-top: 1px solid var(--color-line); }
-  .includes li { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--color-line); font-weight: 500; line-height: 1.5; }
+  .includes li { padding: 12px 0; border-bottom: 1px solid var(--color-line); line-height: 1.5; color: var(--color-ink); }
   .web-more { display: inline-block; margin-top: 20px; font-weight: 560; }
-  .includes li::before { content: ''; width: 6px; height: 6px; margin-top: calc(0.75em - 3px); background: currentColor; flex: none; }
-  .also { margin-top: clamp(32px, 4vw, 48px); max-width: 60ch; color: var(--color-slate); line-height: 1.6; }
+  .also { margin-top: clamp(48px, 6vw, 80px); max-width: 60ch; color: var(--color-slate); line-height: 1.6; }
 
-  /* Phones: the panels' buttons run the full width, so their longer labels stay on one line. */
   @media (max-width: 559px) {
-    .office, .tier-panel { padding: 28px 22px; }
     .office-foot, .panel-foot { align-self: stretch; }
     .office-foot :global(.btn), .panel-foot :global(.btn) { width: 100%; padding-inline: 16px; gap: 12px; font-size: 0.9rem; }
   }
   @media (min-width: 800px) {
-    .areas li { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); column-gap: 32px; align-items: baseline; }
-    .pair { grid-template-columns: 1fr 1fr; }
-    /* Side by side, the two panels share rows: names, prices and descriptions line up, and so do the buttons at the foot. */
+    .areas li { grid-template-columns: 3.5rem minmax(0, 18rem) minmax(0, 1fr); column-gap: 32px; align-items: baseline; }
+    .area-num { grid-row: auto; padding-top: 0; }
+    .pair { grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 6vw, 112px); }
     .tier-panel { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; justify-items: start; }
-    .tier-panel .price { align-self: last baseline; }
     .panel-foot { grid-row: 4; }
   }
   @media (min-width: 1000px) {
-    .office-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: clamp(40px, 5vw, 96px); }
+    /* The headline on the left, the introduction answering it on the right, on the headline's last line. */
+    .head { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: clamp(48px, 6vw, 112px); align-items: end; }
+    .head :is(.kicker, h2) { grid-column: 1; }
+    .head .intro { grid-column: 2; grid-row: 2; padding-bottom: 0.4em; }
+    .office-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: clamp(40px, 6vw, 112px); }
   }
 </style>
