@@ -210,6 +210,8 @@ export const content = {
       coming: 'Coming next: legal, tech development, consulting and strategy.',
       process: 'Every repeat task is written down as a process, so nothing stops if your person is ever away.',
       button: 'Talk to us about your back office',
+      /** A photo per area, beside the list: illustrative stock of businesses at work (docs/media.md). */
+      photos: ['pharmacist', 'consultant', 'cafe-owner', 'bakery', 'florist', 'barista', 'salon-owner'],
       topic: 'Whole back office',
     },
     /** EC: "Not in need of a full team, just an extra set of hands to do the admin". A Me² person owns the work; never AI on its own. */
@@ -312,18 +314,27 @@ export const content = {
           line: 'Everything behind your front line, run by your own {SITE_NAME} person and our specialists.',
           href: '#back-office',
           link: 'See what we take on',
+          photo: 'clinic-owner',
+          label: 'Clinic owner',
+          alt: 'A clinic owner leaning on her reception desk.',
         },
         {
           name: 'An extra set of hands',
           line: 'One job off your plate, like the inbox, the invoices or the data entry.',
           href: '#start',
           link: 'How it starts',
+          photo: 'plant-shop-owner',
+          label: 'Plant shop owner',
+          alt: 'A plant shop owner smiling among the plants in her shop.',
         },
         {
           name: 'Websites',
           line: 'The site out front, designed and built to win the enquiry.',
           href: '/services/websites/',
           link: 'More about websites',
+          photo: 'gift-shop-owner',
+          label: 'Gift shop owner',
+          alt: 'A gift shop owner standing in front of her shelves.',
         },
       ],
     },
@@ -343,6 +354,8 @@ export const content = {
       h2: 'Everything behind your front line.',
       intro: 'Hand over the lot, or one area at a time. Each is run by our specialist in it, and reported back to you by your {SITE_NAME} person.',
       button: 'Talk to us about your back office',
+      /** A photo per area, beside the list: illustrative stock of businesses at work (docs/media.md). */
+      photos: ['pharmacist', 'consultant', 'cafe-owner', 'bakery', 'florist', 'barista', 'salon-owner'],
     },
     start: {
       h2: 'Up and running in a fortnight.',
@@ -354,6 +367,8 @@ export const content = {
     },
     trust: {
       h2: 'Handing over your back office takes trust.',
+      photo: 'shop-owner',
+      photoAlt: 'A shop owner standing, arms folded, in the middle of his shop.',
       items: [
         { title: 'You know who’s looking after you.', body: 'One dedicated {SITE_NAME} person, and you can message them directly.' },
         { title: 'If we get it wrong, we own it.', body: "You hear it from us, not your customers. We put it right at no charge and change the process." },

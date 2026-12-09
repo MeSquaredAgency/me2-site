@@ -1,25 +1,39 @@
 ---
+import { Image } from 'astro:assets';
 import EnquireLink from '../EnquireLink.astro';
 import { fill } from '../../config';
 import { content } from '../../content/site';
+import { photo } from './photos';
 const c = content.home.office;
 const areas = content.offer.office.areas;
+const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<!-- The whole back office as a menu: each area and an example of the work, on hairlines. -->
-<section id="back-office" class="office on-paper" aria-labelledby="office-title">
+<!--
+  The whole back office as a menu: each area, an example of the work, and a photo beside it that changes as you move
+  down the list (the first photo stays without JavaScript; on phones the list stands alone).
+-->
+<section id="back-office" class="office on-paper" aria-labelledby="office-title" data-office>
   <div class="wrap">
     <div class="head">
       <h2 id="office-title">{c.h2}</h2>
       <p class="lede intro">{fill(c.intro)}</p>
     </div>
-    <ul class="areas">
-      {areas.map((a) => (
-        <li class="area">
-          <a href={a.href} class="name">{a.name}</a>
-          <span class="eg">{a.example}</span>
-        </li>
-      ))}
-    </ul>
+    <div class="body">
+      <ol class="areas">
+        {areas.map((a, i) => (
+          <li class:list={['area', { 'is-on': i === 0 }]} data-area={i}>
+            <span class="num" aria-hidden="true">{num(i)}</span>
+            <a href={a.href} class="name">{a.name}</a>
+            <span class="eg">{a.example}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="frame" aria-hidden="true">
+        {areas.map((_, i) => (
+          <Image src={photo(c.photos[i % c.photos.length])} alt="" widths={[640, 960, 1280]} sizes="40vw" class:list={['frame-img', { 'is-on': i === 0 }]} data-frame={i} />
+        ))}
+      </div>
+    </div>
     <div class="foot">
       <p class="note">{content.offer.office.coming}</p>
       <EnquireLink topic={content.offer.office.topic} source="back-office" class="btn btn-dark">{c.button}</EnquireLink>
@@ -27,22 +41,49 @@ const areas = content.offer.office.areas;
   </div>
 </section>
 
+<script>
+  const el = document.querySelector<HTMLElement>('[data-office]');
+  if (el) {
+    const rows = [...el.querySelectorAll<HTMLElement>('[data-area]')];
+    const frames = [...el.querySelectorAll<HTMLElement>('[data-frame]')];
+    const num = el.querySelector<HTMLElement>('[data-frame-num]');
+    const show = (i: number) => {
+      rows.forEach((r, j) => r.classList.toggle('is-on', i === j));
+      frames.forEach((f, j) => f.classList.toggle('is-on', i === j));
+      if (num) num.textContent = String(i + 1).padStart(2, '0');
+    };
+    rows.forEach((r, i) => {
+      r.addEventListener('pointerenter', () => show(i));
+      r.addEventListener('focusin', () => show(i));
+    });
+  }
+</script>
+
 <style>
-  .office { padding-block: var(--section-y); border-top: 1px solid var(--color-line); }
+  .office { padding-block: var(--section-y); }
   .head { display: grid; justify-items: start; gap: 22px; margin-bottom: clamp(48px, 6vw, 88px); }
   .head h2 { max-width: 13ch; }
   .intro { max-width: 46ch; }
+  .body { display: grid; gap: 48px; align-items: start; }
   .areas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-ink); }
-  .area { display: grid; gap: 6px 32px; padding-block: 20px; border-bottom: 1px solid var(--color-line); }
-  .name { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; font-family: var(--font-serif); font-size: clamp(1.7rem, 2.4vw, 2.4rem); line-height: 1.1; color: var(--color-ink); text-decoration: none; transition: transform 500ms var(--ease-out); }
+  .area { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 6px 14px; padding-block: 22px; border-bottom: 1px solid var(--color-line); }
+  .num { grid-row: span 2; padding-top: 0.7em; font-size: 0.78rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--color-slate); transition: color 400ms var(--ease); }
+  .name { font-family: var(--font-serif); font-size: clamp(1.7rem, 2.4vw, 2.4rem); line-height: 1.1; color: var(--color-ink); text-decoration: none; justify-self: start; transition: transform 500ms var(--ease-out); }
   .eg { color: var(--color-slate); line-height: 1.55; max-width: 48ch; }
-  @media (hover: hover) and (pointer: fine) { .name:hover { transform: translateX(6px); } }
+  .area.is-on .num { color: var(--color-coral-deep); }
+  @media (hover: hover) and (pointer: fine) { .areas:hover .area.is-on .name { transform: translateX(6px); } }
+  .frame { display: none; }
   .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 36px; }
   .note { color: var(--color-slate); max-width: 50ch; }
   @media (min-width: 1000px) {
-    .head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 6vw, 112px); align-items: end; }
-    .head .intro { padding-bottom: 0.4em; }
-    .area { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; }
+    .head { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: clamp(48px, 6vw, 112px); align-items: end; }
+    .head :is(.kicker, h2) { grid-column: 1; }
+    .head .intro { grid-column: 2; grid-row: 2; padding-bottom: 0.4em; }
+    .body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: clamp(48px, 6vw, 112px); }
+    .frame { display: block; position: sticky; top: 110px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; background: var(--color-paper-2); }
+    .frame :global(.frame-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 700ms var(--ease), transform 1400ms var(--ease-out); }
+    .frame :global(.frame-img.is-on) { opacity: 1; transform: none; }
+    .frame-count { position: absolute; left: 16px; bottom: 14px; font-size: 0.75rem; letter-spacing: 0.08em; color: #fffdf9; text-shadow: 0 1px 6px rgb(0 0 0 / 0.6); }
   }
   @media (max-width: 559px) { .foot :global(.btn) { width: 100%; } }
 </style>

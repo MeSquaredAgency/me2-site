@@ -6,6 +6,8 @@ Real photos of Me² (the Command Centre, the team, real client work) always beat
 ## Photos in use
 Proposed in the Dec 2026 ground-up redesign (branch `claude/project-thread-1osega`, not live). All Unsplash Licence, atmosphere only: businesses at work, never captioned as Me²'s team, office or clients; the home page footer says "Photos are illustrative stock images." No photo suggests one industry as our market (a shop owner holding keys was dropped for reading as real estate). EC, 9 Dec 2026: "less manual labour vibes", so the potter, blacksmith, machinist, workbench and roaster were swapped for offices, shops, studios and clinics.
 
+EC, 9 Dec 2026: with the photos taken out of the sections the page was "i hate that" (the page sections), so the three "Start where it hurts most" tiles (clinic-owner, plant-shop-owner, gift-shop-owner, each labelled), the photo beside the back-office list (pharmacist, consultant, cafe-owner, bakery, florist, barista, salon-owner) and the photo beside the promises (shop-owner) are back. Avoid photos that show a real business's name or sign.
+
 The owner photos carry a short label naming a kind of business ("Café owner", "Gym owner"): EC, 9 Dec 2026, "how am I supposed to know that they're business owners?". The label is a kind of business, never a name, and never a client.
 
 | File | Where | Photographer and source |
