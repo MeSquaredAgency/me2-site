@@ -1,8 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import EnquireLink from '../EnquireLink.astro';
 import { fill } from '../../config';
 import { content } from '../../content/site';
+import { photo } from './photos';
 const c = content.home.person;
+// A real portrait of a Me² person, once there is one they have agreed to (CLAUDE.md: never stock or AI-generated).
+const portrait = c.portrait ? photo(c.portrait) : null;
 const chat = content.hero.chat;
 const prev = (i: number) => chat.messages[i - 1]?.from;
 const next = (i: number) => chat.messages[i + 1]?.from;
@@ -13,7 +17,7 @@ const next = (i: number) => chat.messages[i + 1]?.from;
     <figure class="chat-fig" aria-label={fill(chat.label)} data-markdown="skip">
       <div class="chat">
         <div class="chat-top">
-          <span class="avatar" aria-hidden="true"><span class="sq"></span></span>
+          <span class="avatar" aria-hidden="true">{portrait ? <Image src={portrait} alt="" widths={[96]} sizes="38px" class="avatar-img" /> : <span class="sq"></span>}</span>
           <span class="who"><span class="who-name">{fill(chat.who)}</span><span class="who-role">{chat.role}</span></span>
         </div>
         <p class="day" aria-hidden="true">{chat.day}</p>
@@ -30,7 +34,7 @@ const next = (i: number) => chat.messages[i + 1]?.from;
       <figcaption class="chat-note">{chat.note}</figcaption>
     </figure>
     <div class="words">
-      <p class="kicker">{fill(c.kicker)}</p>
+      {portrait && <Image src={portrait} alt={c.portraitAlt} widths={[480, 720, 960]} sizes="(min-width: 1000px) 28vw, 80vw" class="portrait" />}
       <h2 id="person-title">{c.h2}</h2>
       <p class="body">{fill(c.body)}</p>
       <ul class="points">{c.points.map((p) => <li>{p}</li>)}</ul>
@@ -52,6 +56,8 @@ const next = (i: number) => chat.messages[i + 1]?.from;
   .chat { background: #fffdf9; color: var(--color-ink); border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 40px 80px -36px rgb(18 29 40 / 0.35), 0 10px 24px -16px rgb(18 29 40 / 0.2); }
   .chat-top { display: flex; align-items: center; gap: 12px; padding: 2px 4px 14px; border-bottom: 1px solid var(--color-line); }
   .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--color-navy); display: grid; place-items: center; flex: none; }
+  .avatar :global(.avatar-img) { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .words :global(.portrait) { width: min(100%, 360px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; margin-bottom: 12px; }
   .avatar .sq { width: 10px; height: 10px; background: var(--color-coral); }
   .who { display: grid; gap: 1px; }
   .who-name { font-weight: 600; font-size: 0.95rem; }

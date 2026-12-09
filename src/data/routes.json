@@ -134,19 +134,5 @@
     "ogImage": "/og-image.png",
     "noindex": false,
     "llms": "Use-case example"
-  },
-  {
-    "path": "/preview/b/",
-    "title": "Design preview, version B | Me²",
-    "description": "A design preview of the Me² home page. Not the live site.",
-    "ogImage": "/og-image.png",
-    "noindex": true
-  },
-  {
-    "path": "/preview/c/",
-    "title": "Design preview, version C | Me²",
-    "description": "A design preview of the Me² home page. Not the live site.",
-    "ogImage": "/og-image.png",
-    "noindex": true
   }
 ]

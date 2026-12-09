@@ -87,9 +87,15 @@ const privacyAfter = c.note.slice(c.note.indexOf(c.privacyLink) + c.privacyLink.
     const seen = new Map<Element, boolean>();
     const watch = [document.querySelector('.hero'), document.getElementById('contact'), document.querySelector('.site-footer')].filter(Boolean) as Element[];
     let helloTimer = 0;
+    // The greeting waits until the visitor has read down to the back-office list (no AI in the first scroll), and goes
+    // again by itself after a few seconds, so it never stays over a button.
+    const greetAfter = document.getElementById('back-office');
+    let readFar = !greetAfter;
+    if (greetAfter) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { readFar = true; o.disconnect(); place(); } }).observe(greetAfter);
     const place = () => {
       const away = [...seen.values()].some(Boolean);
       root.classList.toggle('is-away', away);
+      if (!readFar) return;
       // Say hello once per visit, a moment after the launcher first shows, unless the chat has been opened. Not on a
       // phone: there the greeting would sit over the text being read (audit, 2 Nov 2026); the launcher is enough.
       if (!away && !helloTimer && !store.get('me2-chat-hello') && !matchMedia('(max-width: 639px)').matches) {
@@ -97,6 +103,7 @@ const privacyAfter = c.note.slice(c.note.indexOf(c.privacyLink) + c.privacyLink.
           if (!panel.hidden || root.classList.contains('is-away')) { helloTimer = 0; return; }
           hello.hidden = false;
           store.set('me2-chat-hello');
+          window.setTimeout(() => { hello.hidden = true; }, 9000);
         }, 1600);
       }
     };

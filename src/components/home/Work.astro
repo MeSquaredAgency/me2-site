@@ -14,7 +14,6 @@ const items = content.work.items
 <section id="work" class="work on-dark render-later" aria-labelledby="work-title">
   <div class="wrap">
     <div class="head">
-      <p class="kicker">{c.kicker}</p>
       <h2 id="work-title">{c.h2}</h2>
     </div>
     <ul class="cases">
@@ -35,7 +34,6 @@ const items = content.work.items
         </li>
       ))}
     </ul>
-    <p class="note">{content.work.note}</p>
   </div>
 </section>
 <style>
@@ -53,7 +51,6 @@ const items = content.work.items
   .what { color: var(--color-haze); line-height: 1.55; max-width: 56ch; }
   .facts { font-size: 0.85rem; color: var(--color-haze); }
   .visit { justify-self: start; margin-top: 6px; font-weight: 560; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
-  .note { margin-top: clamp(48px, 5vw, 72px); color: var(--color-haze); font-size: 0.9rem; }
   @media (hover: hover) and (pointer: fine) { .case-link:hover :global(.shot-img) { transform: translateY(-4px); } }
   @media (min-width: 900px) {
     .cases { grid-template-columns: 1fr 1fr; }

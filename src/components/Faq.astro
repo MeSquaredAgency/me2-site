@@ -9,7 +9,6 @@ const items = visibleFaq();
 <section id="faq" class="faq on-paper render-later" aria-labelledby="faq-title">
   <div class="wrap grid">
     <div class="side">
-      <p class="kicker">{c.kicker}</p>
       <h2 id="faq-title">{c.h2}</h2>
       <p class="aside">{c.aside.split(/(?<=[.?!])\s+/).map((s, i) => <>{i > 0 && ' '}<span>{s}</span></>)}</p>
       <EnquireLink source="questions" class="btn btn-dark"><span class="dot" aria-hidden="true"></span>{c.asideButton}</EnquireLink>

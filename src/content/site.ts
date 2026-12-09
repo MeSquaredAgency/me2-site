@@ -279,13 +279,12 @@ export const content = {
    */
   home: {
     hero: {
-      eyebrow: 'Managed back office for established businesses',
       /** EC's hero line (14 Oct 2026), unchanged. */
       h1: 'We run the back office. You run the business.',
-      sub: 'Your own dedicated {SITE_NAME} person, with specialists in finance, admin, customer service and marketing behind them.',
+      sub: 'Your own dedicated {SITE_NAME} person, with our specialist in each kind of work behind them.',
       pickLabel: 'What would you like off your plate?',
       picks: [
-        { label: 'Finance', topic: 'Finance and accounting' },
+        { label: 'Finance and accounting', topic: 'Finance and accounting' },
         { label: 'Admin', topic: 'Admin and operations' },
         { label: 'Customer service', topic: 'Customer service and support' },
         { label: 'Marketing', topic: 'Marketing, social media and paid ads' },
@@ -306,40 +305,32 @@ export const content = {
       play: 'Play the photos',
     },
     paths: {
-      kicker: 'Ways to work with us',
       h2: 'Start where it hurts most.',
       items: [
         {
           name: 'The whole back office',
           line: 'Everything behind your front line, run by your own {SITE_NAME} person and our specialists.',
-          price: 'Quoted for your business',
           href: '#back-office',
           link: 'See what we take on',
-          photo: 'busy-shop',
-          alt: 'Customers at the counter of a busy neighbourhood shop.',
         },
         {
           name: 'An extra set of hands',
           line: 'One job off your plate, like the inbox, the invoices or the data entry.',
-          price: 'Quoted per job',
           href: '#start',
           link: 'How it starts',
-          photo: 'shopkeeper',
-          alt: 'A shopkeeper handing a bag across the counter of her shop.',
         },
         {
           name: 'Websites',
           line: 'The site out front, designed and built to win the enquiry.',
-          price: 'Quoted per project',
           href: '/services/websites/',
           link: 'More about websites',
-          photo: 'storefront',
-          alt: 'The glass doors of a shopfront, open for the day.',
         },
       ],
     },
     person: {
-      kicker: 'Your {SITE_NAME} person',
+      /** A real photo of a {SITE_NAME} person who has agreed to it (file name in src/assets/photos/, without .jpg), and its alt text. Empty: no portrait. Never stock or AI-generated. */
+      portrait: '' as string,
+      portraitAlt: '' as string,
       h2: 'One person who knows your business.',
       body: "You get a trained {SITE_NAME} person, dedicated to you. They learn how you like things done, bring in our specialist for each kind of work, and they're the one you message when something comes up.",
       points: [
@@ -348,26 +339,12 @@ export const content = {
       ],
       button: 'Talk to us',
     },
-    band: ['Finance', 'Admin', 'Customer service', 'Marketing', 'Social media', 'Paid ads', 'Operations', 'Websites'],
     office: {
-      kicker: 'The whole back office',
       h2: 'Everything behind your front line.',
       intro: 'Hand over the lot, or one area at a time. Each is run by our specialist in it, and reported back to you by your {SITE_NAME} person.',
-      /** Photos per area: illustrative stock of businesses at work. */
-      photos: ['barista', 'bakery', 'dentist', 'florist', 'consultant', 'architect', 'busy-shop'],
-      photoAlts: [
-        'A barista smiling behind a busy coffee machine.',
-        'A baker behind a counter full of pastries.',
-        'A dentist talking with a patient in his clinic.',
-        'A florist at work in her shop.',
-        'A business owner standing in her office.',
-        'An architect working on a model at his desk.',
-        'Customers at the counter of a busy shop.',
-      ],
       button: 'Talk to us about your back office',
     },
     start: {
-      kicker: 'How it starts',
       h2: 'Up and running in a fortnight.',
       steps: [
         { title: 'Tell us the job.', body: "What's eating your week, in a sentence or two. We reply, usually within 2 hours." },
@@ -376,7 +353,6 @@ export const content = {
       ],
     },
     trust: {
-      kicker: 'Our promises',
       h2: 'Handing over your back office takes trust.',
       items: [
         { title: 'You know who’s looking after you.', body: 'One dedicated {SITE_NAME} person, and you can message them directly.' },
@@ -385,17 +361,7 @@ export const content = {
         { title: 'No lock-in.', body: "Month to month, with 30 days' notice either way. We keep your work by doing it well." },
       ],
     },
-    /** Design previews B and C (EC, 9 Dec 2026: "make 2 x additional versions"). Lines only these versions use. */
-    b: {
-      galleryNote: 'Illustrative photos of businesses at work.',
-      personLine: 'You get one person who knows your business, and a team of specialists behind them.',
-    },
-    c: {
-      manifesto: "Most businesses don’t need more software. They need someone to own the work: the invoices, the inbox, the follow-ups and the reports. That’s us.",
-      chapters: ['The work', 'The person', 'The start', 'The promise', 'The proof'],
-    },
     work: {
-      kicker: 'Selected work',
       h2: 'Websites we have designed and built.',
     },
   },
@@ -407,19 +373,11 @@ export const content = {
     asideButton: 'Talk to us',
     items: [
       {
-        q: 'What does {SITE_NAME} actually do?',
-        a: 'We run the back office of established businesses: admin, operations, customer service, finance, marketing, social media and paid ads, done by trained specialists in each area, backed by AI agents built for your business. We also design and build websites. You can start with an extra set of hands and add the rest later.',
-      },
-      {
         q: 'What does it cost?',
         a: "Every quote is built around what your business needs. The whole back office is one monthly fee, billed in advance. An extra set of hands is quoted per job. Websites are quoted per project: half to start, half at launch. You'll know the price before anything starts.",
         flag: 'showPricing',
       },
       /** The terms EC agreed on 16 Oct 2026 ("Yes, all good terms"). */
-      {
-        q: 'How soon can you start?',
-        a: 'Within 2 weeks of you saying yes.',
-      },
       {
         q: 'Is there a lock-in contract?',
         a: "No. Our back-office work runs month to month, and either of us can stop with 30 days' notice. Set-up is part of your quote and paid up front. If you leave, you keep everything: your data, your logins and the written processes we built for you. A website and its domain are yours once it's paid for.",
@@ -431,10 +389,6 @@ export const content = {
       {
         q: 'Is it people or AI doing the work?',
         a: "People, backed by AI. Your business gets its own trained {SITE_NAME} person as your main contact, and each kind of work is done by our specialist in it, like our marketing, finance and admin executives. AI agents set up for your business do the drafting and the volume, and a person checks it before it reaches you. We don't sell AI on its own.",
-      },
-      {
-        q: 'What if your team gets something wrong?',
-        a: "We fix it at no charge, tell you what happened, and update the written process so it doesn't happen again.",
       },
       {
         q: 'What happens to our data, and who can see it?',
@@ -449,10 +403,6 @@ export const content = {
       {
         q: 'How quickly will you reply?',
         a: 'Usually within 2 hours, evenings and weekends included.',
-      },
-      {
-        q: 'How do we get started?',
-        a: "Send us a short note about what you're working on. We'll tell you whether it's a fit, and what the first step would look like.",
       },
     ],
   },

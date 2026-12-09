@@ -44,10 +44,8 @@ const services = [...servicePages].sort((a, b) => (a.section === b.section ? 0 :
     {flags.showLegalEntity && <p>{config.LEGAL_ENTITY}</p>}
     {flags.showCareers && <a href="/careers/">{c.careers}</a>}
     {flags.showPrivacyPage && <a href="/privacy/">{c.privacy}</a>}
-    {(onHome || Astro.url.pathname.startsWith('/preview/')) && <p class="imagery">{c.imagery}</p>}
+    {onHome && <p class="imagery">{c.imagery}</p>}
   </div>
-  <!-- The wordmark, edge to edge, sinking into the bottom of the page. Decorative (the logo above is the link). -->
-  <div class="wrap giant" aria-hidden="true"><Logo tone="light" height={400} /></div>
 </footer>
 <style>
   .site-footer { border-top: 1px solid var(--color-line-dark); }
@@ -66,10 +64,7 @@ const services = [...servicePages].sort((a, b) => (a.section === b.section ? 0 :
   .bottom::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--color-line-dark); }
   /* At least 44px tall, the comfortable tap size (WCAG 2.5.5), like the other footer links. */
   .bottom a { color: var(--color-mist); display: inline-flex; align-items: center; min-height: 44px; }
-  .giant { padding-top: clamp(24px, 4vw, 56px); overflow: hidden; height: calc(min(100vw, var(--content-max) + 2 * var(--gutter)) * 0.36); box-sizing: border-box; }
-  .giant :global(.logo) { display: block; opacity: 0.05; }
   .imagery { margin-left: auto; }
-  .giant :global(.logo .logo-svg) { width: 100%; height: auto; }
   @media (min-width: 640px) and (max-width: 1099px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
   @media (min-width: 1100px) { .top { grid-template-columns: 1.4fr 1.2fr 1.3fr 1fr; } }
 </style>
