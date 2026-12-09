@@ -44,7 +44,7 @@ const services = [...servicePages].sort((a, b) => (a.section === b.section ? 0 :
     {flags.showLegalEntity && <p>{config.LEGAL_ENTITY}</p>}
     {flags.showCareers && <a href="/careers/">{c.careers}</a>}
     {flags.showPrivacyPage && <a href="/privacy/">{c.privacy}</a>}
-    {onHome && <p class="imagery">{c.imagery}</p>}
+    {(onHome || Astro.url.pathname.startsWith('/preview/')) && <p class="imagery">{c.imagery}</p>}
   </div>
   <!-- The wordmark, edge to edge, sinking into the bottom of the page. Decorative (the logo above is the link). -->
   <div class="wrap giant" aria-hidden="true"><Logo tone="light" height={400} /></div>

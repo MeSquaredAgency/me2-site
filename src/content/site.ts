@@ -294,6 +294,16 @@ export const content = {
       ],
       location: 'Our team is based in Phnom Penh, Cambodia.',
       photoAlt: 'A potter standing at his workbench in his studio, shelves of his work behind him.',
+      /** EC, 9 Dec 2026: the hero cycles through different business owners. Illustrative stock (docs/media.md). */
+      slides: [
+        { photo: 'potter', position: '62% 35%' },
+        { photo: 'florist', position: '58% 50%' },
+        { photo: 'bakery', position: '62% 40%' },
+        { photo: 'workshop', position: '78% 40%' },
+        { photo: 'blacksmith', position: '68% 45%' },
+      ],
+      pause: 'Pause the photos',
+      play: 'Play the photos',
     },
     paths: {
       kicker: 'Ways to work with us',
@@ -374,6 +384,15 @@ export const content = {
         { title: 'Your business stays yours.', body: 'Your data, your logins and every process we write down belong to you.' },
         { title: 'No lock-in.', body: "Month to month, with 30 days' notice either way. We keep your work by doing it well." },
       ],
+    },
+    /** Design previews B and C (EC, 9 Dec 2026: "make 2 x additional versions"). Lines only these versions use. */
+    b: {
+      galleryNote: 'Illustrative photos of businesses at work.',
+      personLine: 'You get one person who knows your business, and a team of specialists behind them.',
+    },
+    c: {
+      manifesto: "Most businesses don’t need more software. They need someone to own the work: the invoices, the inbox, the follow-ups and the reports. That’s us.",
+      chapters: ['The work', 'The person', 'The start', 'The promise', 'The proof'],
     },
     work: {
       kicker: 'Selected work',

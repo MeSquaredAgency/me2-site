@@ -12,9 +12,16 @@ const [first, second] = c.h1.split(/(?<=\.)\s+/);
   over: each opens the enquiry form already labelled with that topic (or, without JavaScript, jumps to the form).
 -->
 <section class="hero on-dark" aria-labelledby="hero-title">
-  <div class="bg" aria-hidden="true">
-    <Image src={photo('potter')} alt="" widths={[750, 1200, 1800, 2400]} sizes="100vw" loading="eager" fetchpriority="high" class="bg-img" />
+  <div class="bg" aria-hidden="true" data-slides>
+    {c.slides.map((sl, i) => (
+      <Image src={photo(sl.photo)} alt="" widths={[750, 1200, 1800, 2400]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} class:list={['bg-img', { 'is-on': i === 0 }]} style={`object-position:${sl.position}`} data-slide />
+    ))}
   </div>
+  <button type="button" class="slides-toggle" data-slides-toggle aria-pressed="false" data-pause={c.pause} data-play={c.play} hidden>
+    <span class="sr-only" data-slides-label>{c.pause}</span>
+    <span class="bars" aria-hidden="true"></span>
+    <span class="dots" aria-hidden="true">{c.slides.map((_, i) => <i class:list={{ 'is-on': i === 0 }} data-slide-dot></i>)}</span>
+  </button>
   <div class="wrap inner">
     <p class="eyebrow">{c.eyebrow}</p>
     <h1 id="hero-title"><span class="l1">{first}</span> <em class="l2">{second}</em></h1>
@@ -31,10 +38,54 @@ const [first, second] = c.h1.split(/(?<=\.)\s+/);
   </div>
 </section>
 
+<script>
+  // The hero photos cross-fade from one business owner to the next every few seconds. Still with reduced motion;
+  // the button pauses and restarts them (WCAG 2.2.2). Without JavaScript the first photo simply stays.
+  const root = document.querySelector<HTMLElement>('[data-slides]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-slides-toggle]');
+  if (root && btn && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...btn.querySelectorAll<HTMLElement>('[data-slide-dot]')];
+    const label = btn.querySelector<HTMLElement>('[data-slides-label]')!;
+    let i = 0;
+    let timer = 0;
+    const go = () => {
+      slides[i].classList.remove('is-on'); dots[i]?.classList.remove('is-on');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('is-on'); dots[i]?.classList.add('is-on');
+    };
+    const play = () => { timer = window.setInterval(go, 5500); btn.setAttribute('aria-pressed', 'false'); label.textContent = btn.dataset.pause!; btn.classList.remove('is-paused'); };
+    const pause = () => { clearInterval(timer); btn.setAttribute('aria-pressed', 'true'); label.textContent = btn.dataset.play!; btn.classList.add('is-paused'); };
+    btn.hidden = false;
+    btn.addEventListener('click', () => (btn.classList.contains('is-paused') ? play() : pause()));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else if (!btn.classList.contains('is-paused')) { clearInterval(timer); play(); } });
+    play();
+  }
+</script>
+
 <style>
   .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: clip; isolation: isolate; }
   .bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-  .bg :global(.bg-img) { width: 100%; height: 100%; object-fit: cover; object-position: 62% 35%; display: block; }
+  .bg :global(.bg-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1600ms var(--ease); }
+  .bg :global(.bg-img.is-on) { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bg :global(.bg-img) { transform: scale(1.06); transition: opacity 1600ms var(--ease), transform 7000ms linear; }
+    .bg :global(.bg-img.is-on) { transform: scale(1); }
+  }
+  .bg::after { z-index: 1; }
+  /* Pause / play, with a dot per photo. */
+  .slides-toggle {
+    position: absolute; right: var(--gutter); bottom: clamp(40px, 7vh, 72px); z-index: 2;
+    display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
+    background: rgb(18 29 40 / 0.5); color: var(--color-mist); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .slides-toggle[hidden] { display: none; }
+  .slides-toggle:focus-visible { outline-color: var(--color-mist); }
+  .bars { width: 10px; height: 12px; border-inline: 3px solid currentColor; box-sizing: border-box; }
+  .slides-toggle.is-paused .bars { border: 0; width: 0; height: 0; border-left: 10px solid currentColor; border-block: 6px solid transparent; }
+  .dots { display: inline-flex; gap: 6px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(244 239 231 / 0.4); transition: background-color 400ms var(--ease), transform 400ms var(--ease); }
+  .dots i.is-on { background: var(--color-coral); transform: scale(1.2); }
   .bg::after {
     content: ''; position: absolute; inset: 0;
     background:
@@ -66,7 +117,6 @@ const [first, second] = c.h1.split(/(?<=\.)\s+/);
   .location { margin-top: 24px; font-size: var(--text-small); color: var(--color-mist); opacity: 0.85; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .bg :global(.bg-img) { animation: settle 2400ms var(--ease-out) both; }
     .eyebrow, .l1, .l2, .sub, .pick { animation: rise 1200ms var(--ease-out) both; }
     .l1 { animation-delay: 100ms; } .l2 { animation-delay: 220ms; } .sub { animation-delay: 340ms; } .pick { animation-delay: 460ms; }
   }
@@ -78,7 +128,7 @@ const [first, second] = c.h1.split(/(?<=\.)\s+/);
     .inner { padding-top: 46vh; }
     .hero { background: var(--color-abyss); }
     .bg { inset: 0 0 auto; height: 66svh; }
-    .bg :global(.bg-img) { object-position: 66% 20%; }
+    .slides-toggle { top: 84px; bottom: auto; }
     .bg::after { background: linear-gradient(0deg, var(--color-abyss) 0%, rgb(18 29 40 / 0.55) 35%, rgb(18 29 40 / 0.15) 70%, rgb(18 29 40 / 0.35) 100%); }
     h1 { font-size: clamp(2.8rem, 12.6vw, 4.2rem); }
     .pick { padding: 16px; margin-inline: calc(-1 * 4px); }

@@ -1,0 +1,286 @@
+---
+/**
+ * DESIGN PREVIEW, VERSION C (EC, 9 Dec 2026: "make 2 x additional versions"). Bold and modern: navy throughout, one
+ * heavy sans set very large, coral as the accent, rounded photo frames, and the page told as five numbered chapters.
+ * Not linked from the site and not indexed; remove if another version is chosen.
+ */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import EnquireLink from '../../components/EnquireLink.astro';
+import Work from '../../components/home/Work.astro';
+import Faq from '../../components/Faq.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import PreviewSwitch from '../../components/home/PreviewSwitch.astro';
+import { photo } from '../../components/home/photos';
+import { fill, flags } from '../../config';
+import { content } from '../../content/site';
+const h = content.home;
+const [first, second] = h.hero.h1.split(/(?<=\.)\s+/);
+const areas = content.offer.office.areas;
+const chat = content.hero.chat;
+const ch = h.c.chapters;
+const strip = [
+  { photo: 'blacksmith', alt: 'A blacksmith at his anvil.' },
+  { photo: 'barista', alt: 'A barista behind a coffee machine.' },
+  { photo: 'potter', alt: 'A potter at his workbench.' },
+  { photo: 'florist', alt: 'A florist at work in her shop.' },
+];
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base path="/preview/c/">
+  <div class="vc">
+    <Header />
+    <main id="main">
+      <!-- The promise, very large, and a strip of businesses at work -->
+      <section class="hero on-dark" aria-labelledby="hero-title">
+        <div class="wrap">
+          <h1 id="hero-title"><span class="a">{first}</span> <span class="b">{second}</span></h1>
+          <div class="hero-row">
+            <p class="sub">{fill(h.hero.sub)}</p>
+            <div class="actions">
+              <EnquireLink source="hero" class="btn btn-coral btn-lg">{content.header.button}</EnquireLink>
+              <a href="#work-we-do" class="tlink see">{h.paths.items[0].link}</a>
+            </div>
+          </div>
+          <ul class="strip">
+            {strip.map((s, i) => (
+              <li class={`s s${i}`}><Image src={photo(s.photo)} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 30vw, 60vw" loading={i < 2 ? 'eager' : 'lazy'} class="s-img" /></li>
+            ))}
+          </ul>
+          {flags.showLocations && <p class="location">{h.hero.location}</p>}
+        </div>
+      </section>
+
+      <!-- The manifesto -->
+      <section class="mani on-paper" aria-label={h.hero.eyebrow}>
+        <div class="wrap">
+          <p class="mani-line">{h.c.manifesto}</p>
+        </div>
+      </section>
+
+      <!-- 01 The work -->
+      <section id="work-we-do" class="chap on-dark" aria-labelledby="c1">
+        <div class="wrap chap-in">
+          <p class="chap-n"><span>01</span> {ch[0]}</p>
+          <div>
+            <h2 id="c1">{h.office.h2}</h2>
+            <p class="lede">{fill(h.office.intro)}</p>
+            <ol class="rows">
+              {areas.map((a) => (
+                <li>
+                  <a href={a.href} class="row">
+                    <span class="row-name">{a.name}</span>
+                    <span class="row-eg">{a.example}</span>
+                    <span class="row-go" aria-hidden="true"></span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <div class="chap-foot">
+              <p>{content.offer.office.coming}</p>
+              <EnquireLink topic={content.offer.office.topic} source="back-office" class="btn btn-coral">{h.office.button}</EnquireLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 The person -->
+      <section id="how" class="chap on-paper" aria-labelledby="c2">
+        <div class="wrap chap-in">
+          <p class="chap-n"><span>02</span> {ch[1]}</p>
+          <div class="person">
+            <div class="person-words">
+              <h2 id="c2">{h.person.h2}</h2>
+              <p class="lede">{fill(h.person.body)}</p>
+              <ul class="ticks">{h.person.points.map((p) => <li>{p}</li>)}</ul>
+            </div>
+            <figure class="chat-fig" aria-label={fill(chat.label)} data-markdown="skip">
+              <div class="chat">
+                <div class="chat-top">
+                  <span class="avatar" aria-hidden="true"><span class="sq"></span></span>
+                  <span class="chat-who"><span class="who-name">{fill(chat.who)}</span><span class="who-role">{chat.role}</span></span>
+                </div>
+                <ol class="msgs">
+                  {chat.messages.map((m, i) => (
+                    <li class:list={['msg', m.from, { 'run-on': chat.messages[i - 1]?.from === m.from }]}>
+                      {m.from === 'you' && <span class="sr-only">{chat.youLabel}: </span>}
+                      <span class="bubble">{m.text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <figcaption class="chat-note">{chat.note}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 The start -->
+      <section id="services" class="chap on-dark" aria-labelledby="c3">
+        <div class="wrap chap-in">
+          <p class="chap-n"><span>03</span> {ch[2]}</p>
+          <div>
+            <h2 id="c3">{h.start.h2}</h2>
+            <ol class="cards">
+              {h.start.steps.map((s, i) => (
+                <li class="card">
+                  <span class="card-n" aria-hidden="true">{i + 1}</span>
+                  <h3 class="card-t">{s.title}</h3>
+                  <p class="card-b">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+            <ul class="ways">
+              {h.paths.items.map((it) => (
+                <li><a href={it.href === '#back-office' ? '#work-we-do' : it.href === '#start' ? '#contact' : it.href} class="way"><span class="way-name">{it.name}</span><span class="way-price">{it.price}</span></a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 The promise -->
+      <section class="chap on-paper" aria-labelledby="c4">
+        <div class="wrap chap-in">
+          <p class="chap-n"><span>04</span> {ch[3]}</p>
+          <div>
+            <h2 id="c4">{h.trust.h2}</h2>
+            <ul class="vows">
+              {h.trust.items.map((it, i) => (
+                <li>
+                  <span class="vow-n" aria-hidden="true">{num(i)}</span>
+                  <h3 class="vow-t">{it.title}</h3>
+                  <p class="vow-b">{fill(it.body)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 The proof -->
+      {flags.showProof && <Work />}
+
+      <Faq />
+      <Contact />
+    </main>
+    <Footer />
+  </div>
+  <PreviewSwitch />
+</Base>
+
+<!-- Version C sets every shared piece (work, questions, contact, footer) in the same heavy sans, with round buttons. -->
+<style is:global>
+  .vc :is(h1, h2) { font-family: var(--font-sans); font-weight: 640; font-stretch: 86%; letter-spacing: -0.045em; line-height: 0.94; }
+  .vc :is(.name, .q, .mail) { font-family: var(--font-sans) !important; font-weight: 600 !important; letter-spacing: -0.03em !important; }
+  .vc .btn { border-radius: 999px; }
+  .vc .btn-coral { background: var(--color-coral); color: var(--color-abyss); }
+  .vc .kicker::before { width: 8px; height: 8px; border-radius: 50%; }
+  .vc .faq, .vc .work { border-top: 1px solid var(--color-line-dark); }
+  @media (hover: hover) and (pointer: fine) { .vc .btn-coral:hover { background: #f08c72; } }
+</style>
+
+<style>
+  .see { font-weight: 560; }
+  .lede { margin-top: 24px; max-width: 48ch; }
+
+  /* Hero */
+  .hero { padding-top: clamp(128px, 17vh, 176px); padding-bottom: clamp(56px, 7vw, 96px); overflow: clip; }
+  .hero h1 { font-size: clamp(3.3rem, 10.6vw, 12.5rem); line-height: 0.88; letter-spacing: -0.055em; color: #fffdf9; }
+  .hero h1 span { display: block; }
+  .hero h1 .b { color: var(--color-coral); }
+  .hero-row { display: grid; gap: 28px; margin-top: clamp(32px, 4vw, 56px); }
+  .sub { max-width: 40ch; font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.5; color: var(--color-mist); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+  .hero :global(:focus-visible) { outline-color: var(--color-mist); }
+  .strip { list-style: none; margin: clamp(48px, 6vw, 88px) calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 0.9fr; gap: clamp(10px, 1.2vw, 20px); height: clamp(240px, 36vw, 520px); }
+  .s { overflow: hidden; border-radius: clamp(16px, 2vw, 28px); background: var(--color-abyss-2); }
+  .s :global(.s-img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .location { margin-top: 24px; font-size: var(--text-small); color: var(--color-haze); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 span { animation: rise 1100ms var(--ease-out) both; }
+    .hero h1 .b { animation-delay: 140ms; }
+    .s { animation: rise 1300ms var(--ease-out) both; }
+    .s1 { animation-delay: 100ms; } .s2 { animation-delay: 200ms; } .s3 { animation-delay: 300ms; }
+  }
+  @keyframes rise { from { transform: translateY(40px); } }
+  @media (min-width: 900px) { .hero-row { grid-template-columns: 1fr auto; align-items: end; } }
+  @media (max-width: 699px) { .strip { grid-template-columns: 1.3fr 1fr; height: 56vw; } .s2, .s3 { display: none; } }
+
+  /* Manifesto */
+  .mani { padding-block: clamp(88px, 12vw, 200px); }
+  .mani-line { font-size: clamp(1.9rem, 4.4vw, 4.6rem); font-weight: 600; font-stretch: 88%; line-height: 1.04; letter-spacing: -0.04em; max-width: 28ch; color: var(--color-ink); text-wrap: balance; }
+
+  /* Chapters */
+  .chap { padding-block: var(--section-y); }
+  .chap-in { display: grid; gap: 32px; }
+  .chap-n { font-weight: 600; font-size: 0.95rem; color: var(--color-haze); display: flex; gap: 12px; align-items: baseline; }
+  .chap.on-paper .chap-n { color: var(--color-slate); }
+  .chap-n span { color: var(--color-coral); font-variant-numeric: tabular-nums; }
+  .chap.on-paper .chap-n span { color: var(--color-coral-deep); }
+  .chap h2 { font-size: clamp(2.6rem, 6vw, 6.4rem); max-width: 12ch; }
+  .chap.on-dark h2 { color: #fffdf9; }
+  .chap :global(:focus-visible) { outline-color: currentColor; }
+  @media (min-width: 1000px) {
+    .chap-in { grid-template-columns: 14rem minmax(0, 1fr); column-gap: clamp(32px, 4vw, 80px); }
+    .chap-n { position: sticky; top: 110px; align-self: start; padding-top: 1em; }
+  }
+
+  /* 01 rows */
+  .rows { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 22px clamp(16px, 2vw, 28px); margin-bottom: 8px; border-radius: 18px; background: var(--color-abyss-2); color: var(--color-mist); text-decoration: none; transition: background-color 300ms var(--ease), color 300ms var(--ease), transform 400ms var(--ease-out); }
+  .row-name { font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 600; font-stretch: 90%; letter-spacing: -0.03em; line-height: 1.1; }
+  .row-eg { grid-column: 1; color: var(--color-haze); line-height: 1.5; transition: color 300ms var(--ease); }
+  .row-go { grid-column: 2; grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(244 239 231 / 0.3); background: no-repeat center / 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23f4efe7' stroke-width='1.6'/%3E%3C/svg%3E"); }
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover { background: var(--color-coral); color: var(--color-abyss); transform: translateX(6px); }
+    .row:hover .row-eg { color: var(--color-abyss); }
+    .row:hover .row-go { box-shadow: inset 0 0 0 1px rgb(18 29 40 / 0.5); filter: invert(1); }
+  }
+  @media (min-width: 900px) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; } .row-eg { grid-column: 2; } .row-go { grid-column: 3; grid-row: 1; } }
+  .chap-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 32px; color: var(--color-haze); }
+
+  /* 02 person */
+  .person { display: grid; gap: 48px; align-items: start; }
+  .ticks { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 10px; max-width: 52ch; }
+  .ticks li { padding: 18px 20px; border-radius: 16px; background: var(--color-paper-2); line-height: 1.5; }
+  .chat-fig { margin: 0; width: 100%; max-width: 420px; }
+  .chat { background: var(--color-abyss); color: var(--color-mist); border-radius: 28px; padding: 18px 18px 20px; box-shadow: 0 40px 80px -36px rgb(18 29 40 / 0.6); }
+  .chat-top { display: flex; align-items: center; gap: 12px; padding: 2px 4px 14px; border-bottom: 1px solid var(--color-line-dark); }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--color-coral); display: grid; place-items: center; flex: none; }
+  .avatar .sq { width: 10px; height: 10px; background: var(--color-abyss); }
+  .chat-who { display: grid; gap: 1px; }
+  .who-name { font-weight: 600; font-size: 0.95rem; }
+  .who-role { font-size: 0.8rem; color: var(--color-haze); }
+  .msgs { list-style: none; margin: 0; padding: 4px 2px 0; display: grid; }
+  .msg { display: grid; justify-items: start; max-width: 86%; margin-top: 12px; }
+  .msg.run-on { margin-top: 3px; }
+  .msg.you { justify-self: end; }
+  .bubble { padding: 9px 13px; border-radius: 17px 17px 17px 5px; background: var(--color-abyss-2); font-size: 0.92rem; line-height: 1.42; }
+  .you .bubble { border-radius: 17px 17px 5px 17px; background: var(--color-coral); color: var(--color-abyss); }
+  .chat-note { margin-top: 14px; font-size: 0.8rem; color: var(--color-slate); }
+  @media (min-width: 1100px) { .person { grid-template-columns: 1.1fr 0.9fr; column-gap: clamp(40px, 5vw, 96px); } .chat-fig { justify-self: end; } }
+
+  /* 03 start */
+  .cards { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; gap: 12px; }
+  .card { display: grid; gap: 12px; align-content: start; padding: clamp(24px, 2.6vw, 36px); border-radius: 22px; background: var(--color-abyss-2); }
+  .card-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--color-coral); color: var(--color-abyss); font-weight: 700; }
+  .card-t { font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 600; font-stretch: 90%; letter-spacing: -0.03em; line-height: 1.1; color: #fffdf9; margin-top: 12px; }
+  .card-b { color: var(--color-haze); line-height: 1.55; }
+  .ways { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+  .way { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; padding: 20px clamp(16px, 2vw, 28px); border-radius: 18px; box-shadow: inset 0 0 0 1px var(--color-line-dark); color: var(--color-mist); text-decoration: none; transition: box-shadow 300ms var(--ease); }
+  .way-name { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+  .way-price { font-size: 0.9rem; color: var(--color-coral); }
+  @media (hover: hover) and (pointer: fine) { .way:hover { box-shadow: inset 0 0 0 1px var(--color-coral); } }
+  @media (min-width: 900px) { .cards, .ways { grid-template-columns: repeat(3, 1fr); } }
+
+  /* 04 promises */
+  .vows { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; gap: 12px; }
+  .vows li { display: grid; gap: 10px; align-content: start; padding: clamp(24px, 2.6vw, 36px); border-radius: 22px; background: var(--color-paper-2); }
+  .vow-n { font-weight: 700; font-size: 0.85rem; color: var(--color-coral-deep); }
+  .vow-t { font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 600; font-stretch: 90%; letter-spacing: -0.03em; line-height: 1.1; }
+  .vow-b { color: var(--color-slate); line-height: 1.55; }
+  @media (min-width: 800px) { .vows { grid-template-columns: 1fr 1fr; } }
+</style>

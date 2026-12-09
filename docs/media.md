@@ -8,7 +8,7 @@ Proposed in the Dec 2026 ground-up redesign (branch `claude/project-thread-1oseg
 
 | File | Where | Photographer and source |
 | --- | --- | --- |
-| `src/assets/photos/potter.jpg` | Hero, full bleed | Vitaly Gariev, unsplash.com/photos/XbOismtoTXs |
+| `src/assets/photos/potter.jpg` | Hero, full bleed (the hero cycles through potter, florist, bakery, workshop and blacksmith; previews B and C reuse the same set) | Vitaly Gariev, unsplash.com/photos/XbOismtoTXs |
 | `src/assets/photos/busy-shop.jpg` | "The whole back office" tile; back-office menu | Jay lee, unsplash.com/photos/EgoTV1eqKyY |
 | `src/assets/photos/workbench.jpg` | "An extra set of hands" tile | Michel Stockman, unsplash.com/photos/j69zgeO8IlI |
 | `src/assets/photos/storefront.jpg` | "Websites" tile | Kouji Tsuru, unsplash.com/photos/8QOiBUsU9FE |
