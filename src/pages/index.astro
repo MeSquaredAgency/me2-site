@@ -1,11 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Pain from '../components/Pain.astro';
-import Work from '../components/Work.astro';
-import Offer from '../components/Offer.astro';
-import How from '../components/How.astro';
+import Hero from '../components/home/Hero.astro';
+import Paths from '../components/home/Paths.astro';
+import Person from '../components/home/Person.astro';
+import Band from '../components/home/Band.astro';
+import Office from '../components/home/Office.astro';
+import Start from '../components/home/Start.astro';
+import Work from '../components/home/Work.astro';
+import Trust from '../components/home/Trust.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
@@ -13,14 +16,18 @@ import ChatWidget from '../components/ChatWidget.astro';
 import { homeSchema } from '../lib/schema';
 import { flags } from '../config';
 ---
+<!-- The ground-up home page (Dec 2026 redesign, PROPOSED). The previous sections are in git history. -->
 <Base path="/" schema={homeSchema()}>
-  <Header tone="paper" />
+  <Header />
   <main id="main">
     <Hero />
-    <Pain />
+    <Paths />
+    <Person />
+    <Band />
+    <Office />
+    <Start />
     {flags.showProof && <Work />}
-    <Offer />
-    <How />
+    <Trust />
     <Faq />
     <Contact />
   </main>

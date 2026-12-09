@@ -271,6 +271,116 @@ export const content = {
     },
   },
 
+  /**
+   * The ground-up home page (Dec 2026 redesign, PROPOSED; EC: "it needs a total redesign from the ground up").
+   * New structure and words, written to the same rules: people first, no prices, names, results or clients claimed;
+   * the photos are illustrative stock of businesses at work (docs/media.md), never Me²'s team, office or clients.
+   * Older blocks above stay for the structured data, llms.txt and the other pages until this is approved.
+   */
+  home: {
+    hero: {
+      eyebrow: 'Managed back office for established businesses',
+      /** EC's hero line (14 Oct 2026), unchanged. */
+      h1: 'We run the back office. You run the business.',
+      sub: 'Your own dedicated {SITE_NAME} person, with specialists in finance, admin, customer service and marketing behind them.',
+      pickLabel: 'What would you like off your plate?',
+      picks: [
+        { label: 'Finance', topic: 'Finance and accounting' },
+        { label: 'Admin', topic: 'Admin and operations' },
+        { label: 'Customer service', topic: 'Customer service and support' },
+        { label: 'Marketing', topic: 'Marketing, social media and paid ads' },
+        { label: 'The whole lot', topic: 'Whole back office' },
+        { label: 'A website', topic: 'Website or digital product' },
+      ],
+      location: 'Our team is based in Phnom Penh, Cambodia.',
+      photoAlt: 'A potter standing at his workbench in his studio, shelves of his work behind him.',
+    },
+    paths: {
+      kicker: 'Ways to work with us',
+      h2: 'Start where it hurts most.',
+      items: [
+        {
+          name: 'The whole back office',
+          line: 'Everything behind your front line, run by your own {SITE_NAME} person and our specialists.',
+          price: 'Quoted for your business',
+          href: '#back-office',
+          link: 'See what we take on',
+          photo: 'busy-shop',
+          alt: 'Customers at the counter of a busy neighbourhood shop.',
+        },
+        {
+          name: 'An extra set of hands',
+          line: 'One job off your plate, like the inbox, the invoices or the data entry.',
+          price: 'Quoted per job',
+          href: '#start',
+          link: 'How it starts',
+          photo: 'workbench',
+          alt: 'A tradesman at a crowded workbench, tools on every wall.',
+        },
+        {
+          name: 'Websites',
+          line: 'The site out front, designed and built to win the enquiry.',
+          price: 'Quoted per project',
+          href: '/services/websites/',
+          link: 'More about websites',
+          photo: 'storefront',
+          alt: 'The glass doors of a shopfront, open for the day.',
+        },
+      ],
+    },
+    person: {
+      kicker: 'Your {SITE_NAME} person',
+      h2: 'One person who knows your business.',
+      body: "You get a trained {SITE_NAME} person, dedicated to you. They learn how you like things done, bring in our specialist for each kind of work, and they're the one you message when something comes up.",
+      points: [
+        'A person owns every task. AI does the drafting; our specialists check every name, date and number before anything leaves.',
+        'Every repeat task is written down as a process, so nothing stops if your person is ever away.',
+      ],
+      button: 'Talk to us',
+    },
+    band: ['Finance', 'Admin', 'Customer service', 'Marketing', 'Social media', 'Paid ads', 'Operations', 'Websites'],
+    office: {
+      kicker: 'The whole back office',
+      h2: 'Everything behind your front line.',
+      intro: 'Hand over the lot, or one area at a time. Each is run by our specialist in it, and reported back to you by your {SITE_NAME} person.',
+      /** Photos per area: illustrative stock of businesses at work. */
+      photos: ['barista', 'bakery', 'roaster', 'florist', 'blacksmith', 'workshop', 'busy-shop'],
+      photoAlts: [
+        'A barista smiling behind a busy coffee machine.',
+        'A baker behind a counter full of pastries.',
+        'A coffee roaster in a small workshop.',
+        'A florist at work in her shop.',
+        'A blacksmith at his anvil.',
+        'A machinist in his workshop.',
+        'Customers at the counter of a busy shop.',
+      ],
+      button: 'Talk to us about your back office',
+    },
+    start: {
+      kicker: 'How it starts',
+      h2: 'Up and running in a fortnight.',
+      steps: [
+        { title: 'Tell us the job.', body: "What's eating your week, in a sentence or two. We reply, usually within 2 hours." },
+        { title: 'We learn how you work.', body: "A call to see your tools and how you like things done. You get a quote, so you know the price before anything starts." },
+        { title: 'Your person starts.', body: 'Within 2 weeks of your yes. They write each process down as they go and report back to you.' },
+      ],
+    },
+    trust: {
+      kicker: 'Our promises',
+      h2: 'Handing over your back office takes trust.',
+      items: [
+        { title: 'You know who’s looking after you.', body: 'One dedicated {SITE_NAME} person, and you can message them directly.' },
+        { title: 'If we get it wrong, we own it.', body: "You hear it from us, not your customers. We put it right at no charge and change the process." },
+        { title: 'Your business stays yours.', body: 'Your data, your logins and every process we write down belong to you.' },
+        { title: 'No lock-in.', body: "Month to month, with 30 days' notice either way. We keep your work by doing it well." },
+      ],
+    },
+    work: {
+      kicker: 'Selected work',
+      h2: 'Websites we have designed and built.',
+    },
+  },
+
   faq: {
     kicker: 'Questions',
     h2: 'Common questions.',

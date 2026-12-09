@@ -1,0 +1,71 @@
+---
+import EnquireLink from '../EnquireLink.astro';
+import { fill } from '../../config';
+import { content } from '../../content/site';
+const c = content.home.person;
+const chat = content.hero.chat;
+const prev = (i: number) => chat.messages[i - 1]?.from;
+const next = (i: number) => chat.messages[i + 1]?.from;
+---
+<!-- Your Me² person: a sample of their messages on one side, what they do on the other. -->
+<section id="how" class="person on-paper" aria-labelledby="person-title">
+  <div class="wrap inner">
+    <figure class="chat-fig" aria-label={fill(chat.label)} data-markdown="skip">
+      <div class="chat">
+        <div class="chat-top">
+          <span class="avatar" aria-hidden="true"><span class="sq"></span></span>
+          <span class="who"><span class="who-name">{fill(chat.who)}</span><span class="who-role">{chat.role}</span></span>
+        </div>
+        <p class="day" aria-hidden="true">{chat.day}</p>
+        <ol class="msgs">
+          {chat.messages.map((m, i) => (
+            <li class:list={['msg', m.from, { 'run-on': prev(i) === m.from }]}>
+              {m.from === 'you' && <span class="sr-only">{chat.youLabel}: </span>}
+              <span class="bubble">{m.text}</span>
+              {next(i) !== m.from && <span class="time">{m.time}</span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <figcaption class="chat-note">{chat.note}</figcaption>
+    </figure>
+    <div class="words">
+      <p class="kicker">{fill(c.kicker)}</p>
+      <h2 id="person-title">{c.h2}</h2>
+      <p class="body">{fill(c.body)}</p>
+      <ul class="points">{c.points.map((p) => <li>{p}</li>)}</ul>
+      <EnquireLink source="person" class="btn btn-dark">{c.button}</EnquireLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .person { padding-block: var(--section-y); background: var(--color-paper-2); }
+  .inner { display: grid; gap: clamp(48px, 6vw, 112px); align-items: center; }
+  .words { display: grid; justify-items: start; gap: 22px; }
+  .words h2 { max-width: 13ch; }
+  .body { max-width: 46ch; font-size: 1.1rem; line-height: 1.65; color: var(--color-slate); }
+  .points { list-style: none; margin: 8px 0 14px; padding: 0; max-width: 50ch; border-top: 1px solid var(--color-line); }
+  .points li { padding: 16px 0; border-bottom: 1px solid var(--color-line); line-height: 1.55; color: var(--color-ink); }
+
+  .chat-fig { margin: 0; justify-self: center; width: 100%; max-width: 440px; }
+  .chat { background: #fffdf9; color: var(--color-ink); border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 40px 80px -36px rgb(18 29 40 / 0.35), 0 10px 24px -16px rgb(18 29 40 / 0.2); }
+  .chat-top { display: flex; align-items: center; gap: 12px; padding: 2px 4px 14px; border-bottom: 1px solid var(--color-line); }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--color-navy); display: grid; place-items: center; flex: none; }
+  .avatar .sq { width: 10px; height: 10px; background: var(--color-coral); }
+  .who { display: grid; gap: 1px; }
+  .who-name { font-weight: 600; font-size: 0.95rem; }
+  .who-role { font-size: 0.8rem; color: var(--color-slate); }
+  .day { margin: 12px 0 0; text-align: center; font-size: 0.72rem; font-weight: 500; color: var(--color-slate); }
+  .msgs { list-style: none; margin: 0; padding: 4px 2px 0; display: grid; }
+  .msg { display: grid; gap: 4px; justify-items: start; max-width: 86%; margin-top: 12px; }
+  .msg.run-on { margin-top: 3px; }
+  .msg.you { justify-self: end; justify-items: end; }
+  .bubble { padding: 9px 13px; border-radius: 17px 17px 17px 5px; background: var(--color-paper-2); font-size: 0.92rem; line-height: 1.42; }
+  .run-on .bubble { border-top-left-radius: 5px; }
+  .you .bubble { border-radius: 17px 17px 5px 17px; background: var(--color-navy); color: #fffdf9; }
+  .time { font-size: 0.7rem; color: var(--color-slate); padding-inline: 6px; }
+  .chat-note { margin-top: 14px; text-align: center; font-size: 0.8rem; color: var(--color-slate); }
+
+  @media (min-width: 1000px) { .inner { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+</style>

@@ -4,12 +4,20 @@
 Real photos of Me² (the Command Centre, the team, real client work) always beat stock. Any stock photo is **atmosphere only**: never captioned or described as Me²'s office, team or clients, and when one is used the footer must say "Photos are illustrative stock images." Never use stock or AI-generated people as staff or testimonials.
 
 ## Photos in use
-Proposed in the Dec 2026 redesign (branch `claude/project-thread-1osega`, not live). All Unsplash Licence, atmosphere only, never captioned as Me²'s team, office or clients; the footer says "Photos are illustrative stock images." on the home page.
+Proposed in the Dec 2026 ground-up redesign (branch `claude/project-thread-1osega`, not live). All Unsplash Licence, atmosphere only: businesses at work, never captioned as Me²'s team, office or clients; the home page footer says "Photos are illustrative stock images." No photo suggests one industry as our market (a shop owner holding keys was dropped for reading as real estate).
 
 | File | Where | Photographer and source |
 | --- | --- | --- |
-| `src/assets/photos/florist.jpg` | Hero, behind the sample conversation | Ellicia, unsplash.com/photos/24HcJhf0u6M |
-| `src/assets/photos/workshop.jpg` | Beside "Me² takes all of it off your hands." | Alev Takil, unsplash.com/photos/fYyYz38bUkQ |
+| `src/assets/photos/potter.jpg` | Hero, full bleed | Vitaly Gariev, unsplash.com/photos/XbOismtoTXs |
+| `src/assets/photos/busy-shop.jpg` | "The whole back office" tile; back-office menu | Jay lee, unsplash.com/photos/EgoTV1eqKyY |
+| `src/assets/photos/workbench.jpg` | "An extra set of hands" tile | Michel Stockman, unsplash.com/photos/j69zgeO8IlI |
+| `src/assets/photos/storefront.jpg` | "Websites" tile | Kouji Tsuru, unsplash.com/photos/8QOiBUsU9FE |
+| `src/assets/photos/barista.jpg` | Back-office menu | Brooke Cagle, unsplash.com/photos/8jp-6SjVibM |
+| `src/assets/photos/bakery.jpg` | Back-office menu | Ekaterina Tyapkina, unsplash.com/photos/b5kN9ClBRNU |
+| `src/assets/photos/roaster.jpg` | Back-office menu | Madeline Liu, unsplash.com/photos/CzpFWOwLH2w |
+| `src/assets/photos/florist.jpg` | Back-office menu | Ellicia, unsplash.com/photos/24HcJhf0u6M |
+| `src/assets/photos/blacksmith.jpg` | Back-office menu | Nicolas Hoizey, unsplash.com/photos/2MuZ23gkFKo |
+| `src/assets/photos/workshop.jpg` | Back-office menu | Alev Takil, unsplash.com/photos/fYyYz38bUkQ |
 | `src/assets/photos/open-late.jpg` | Behind the closing contact section, darkened | Khachik Simonian, unsplash.com/photos/XYavU5BGF9o |
 
 Before (v0.13 to Nov 2026): none. Since v0.13 (9 Oct 2026) the page uses no photographs: the real estate keys photo (Unsplash, Maria Ziegler) was removed with the real estate section, and the footer's stock-photo note with it. The hero's Command Centre board, the demo and the type carry the page.
