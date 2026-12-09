@@ -106,8 +106,8 @@ export const content = {
     turn: '{SITE_NAME} takes all of it off your hands.',
     turnBody: "So you, your sales team and your front line can do what you're best at.",
     link: 'See where to start',
-    /** Beside the turn (Dec 2026 redesign): illustrative stock, a machinist in his workshop (Unsplash, Alev Takil; docs/media.md). */
-    photoAlt: 'A machinist standing in his workshop among lathes and tools.',
+    /** Beside the turn (Dec 2026 redesign): illustrative stock, a shopkeeper at her counter (Unsplash, Piret Ilver; docs/media.md). */
+    photoAlt: 'A shopkeeper handing a bag across the counter of her shop.',
   },
 
   work: {
@@ -293,14 +293,14 @@ export const content = {
         { label: 'A website', topic: 'Website or digital product' },
       ],
       location: 'Our team is based in Phnom Penh, Cambodia.',
-      photoAlt: 'A potter standing at his workbench in his studio, shelves of his work behind him.',
-      /** EC, 9 Dec 2026: the hero cycles through different business owners. Illustrative stock (docs/media.md). */
+      photoAlt: 'A business owner sitting on the edge of a desk in his studio.',
+      /** EC, 9 Dec 2026: the hero cycles through different business owners; "less manual labour vibes", so offices, shops, studios and clinics. Illustrative stock (docs/media.md). */
       slides: [
-        { photo: 'potter', position: '62% 35%' },
-        { photo: 'florist', position: '58% 50%' },
+        { photo: 'designer', position: '60% 12%' },
+        { photo: 'boutique', position: '70% 25%' },
         { photo: 'bakery', position: '62% 40%' },
-        { photo: 'workshop', position: '78% 40%' },
-        { photo: 'blacksmith', position: '68% 45%' },
+        { photo: 'florist', position: '58% 50%' },
+        { photo: 'studio-owner', position: '50% 25%' },
       ],
       pause: 'Pause the photos',
       play: 'Play the photos',
@@ -324,8 +324,8 @@ export const content = {
           price: 'Quoted per job',
           href: '#start',
           link: 'How it starts',
-          photo: 'workbench',
-          alt: 'A tradesman at a crowded workbench, tools on every wall.',
+          photo: 'shopkeeper',
+          alt: 'A shopkeeper handing a bag across the counter of her shop.',
         },
         {
           name: 'Websites',
@@ -354,14 +354,14 @@ export const content = {
       h2: 'Everything behind your front line.',
       intro: 'Hand over the lot, or one area at a time. Each is run by our specialist in it, and reported back to you by your {SITE_NAME} person.',
       /** Photos per area: illustrative stock of businesses at work. */
-      photos: ['barista', 'bakery', 'roaster', 'florist', 'blacksmith', 'workshop', 'busy-shop'],
+      photos: ['barista', 'bakery', 'dentist', 'florist', 'consultant', 'architect', 'busy-shop'],
       photoAlts: [
         'A barista smiling behind a busy coffee machine.',
         'A baker behind a counter full of pastries.',
-        'A coffee roaster in a small workshop.',
+        'A dentist talking with a patient in his clinic.',
         'A florist at work in her shop.',
-        'A blacksmith at his anvil.',
-        'A machinist in his workshop.',
+        'A business owner standing in her office.',
+        'An architect working on a model at his desk.',
         'Customers at the counter of a busy shop.',
       ],
       button: 'Talk to us about your back office',
