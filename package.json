@@ -12,6 +12,7 @@
     "preview": "astro preview --port 4321",
     "check": "astro check",
     "og": "node scripts/og-image.mjs",
+    "ads": "node scripts/ad-creative.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "build:fixture": "node scripts/build-fixture.mjs",
     "verify": "node scripts/verify.mjs",
