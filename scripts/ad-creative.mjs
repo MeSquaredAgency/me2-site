@@ -33,6 +33,7 @@ const sets = {
   b: [['restaurant-owner', 'Restaurant owner', '65% 30%'], ['gym-owner', 'Gym owner', '75% 25%'], ['gift-shop-owner', 'Gift shop owner', '50% 25%'], ['salon-owner', 'Salon owner', '62% 25%']],
 };
 
+const align = process.env.AD_ALIGN ?? 'grid';
 const page = (tiles, w, h) => {
   const s = w / 1080;
   const wide = w / h > 1.5;
@@ -40,10 +41,10 @@ const page = (tiles, w, h) => {
   // Grid box: beside the type when wide, above it otherwise. Stories keep Meta's own top and bottom bars clear.
   const grid = wide
     ? `right:${36 * s}px;top:${36 * s}px;bottom:${36 * s}px;width:${560 * s}px`
-    : `left:${48 * s}px;right:${48 * s}px;top:${(tall ? 250 : 48) * s}px;height:${(tall ? 860 : h > w ? 840 : 610) * s}px`;
+    : `left:${48 * s}px;right:${48 * s}px;top:${(tall ? 250 : 48) * s}px;height:${(tall ? 860 : h > w ? 790 : 600) * s}px`;
   const copy = wide
-    ? `left:${56 * s}px;width:${420 * s}px;top:${60 * s}px;bottom:${54 * s}px;display:flex;flex-direction:column;justify-content:space-between`
-    : `left:${64 * s}px;right:${64 * s}px;bottom:${(tall ? 340 : 56) * s}px`;
+    ? `left:${36 * s}px;width:${440 * s}px;top:${60 * s}px;bottom:${54 * s}px;display:flex;flex-direction:column;justify-content:space-between`
+    : `left:${48 * s}px;right:${48 * s}px;bottom:${(tall ? 340 : 48) * s}px${align === 'center' ? ';text-align:center' : ''}`;
   const showSub = !wide && w !== h;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:ISerif;src:url(${font('@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2')}) format('woff2')}
@@ -60,14 +61,14 @@ html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden;background:#f7f2ea
 h1{font-family:ISerif,serif;font-weight:400;margin:0;font-size:${(wide ? 52 : tall ? 104 : h > w ? 96 : 84) * s}px;line-height:1;letter-spacing:-.01em}
 h1 span,h1 em{display:block}
 h1 em{color:#5b5650}
-.sub{margin:${18 * s}px 0 0;font-size:${25 * s}px;line-height:1.45;max-width:36ch}
+.sub{margin:${18 * s}px ${align === 'center' && !wide ? 'auto' : '0'} 0;font-size:${25 * s}px;line-height:1.45;max-width:36ch}
 .foot{display:flex;align-items:center;justify-content:space-between;margin-top:${28 * s}px;padding-top:${22 * s}px;border-top:1px solid rgb(27 35 44/.14);font-size:${22 * s}px;color:#5b5650}
 </style></head><body>
 <div class="grid">${tiles.map(([p, l, pos]) => `<div class="t"><img src="${file(`src/assets/photos/${p}.jpg`)}" style="object-position:${pos}" alt=""><span>${esc(l)}</span></div>`).join('')}</div>
 <div class="copy">${wide ? `<div>${logo}</div>` : ''}<div>
   <h1><span>${esc(first)}</span><em>${esc(second)}</em></h1>
   ${showSub ? `<p class="sub">${esc(fill(hero.sub))}</p>` : ''}
-  <div class="foot">${wide ? '' : logo}<span>${esc(siteConfig.SITE_DOMAIN)}</span></div>
+  <div class="foot"${align === 'center' && !wide ? ' style="justify-content:center;flex-direction:column;gap:' + 14 * s + 'px"' : ''}>${wide ? '' : logo}<span>${esc(siteConfig.SITE_DOMAIN)}</span></div>
 </div></div>
 </body></html>`;
 };
