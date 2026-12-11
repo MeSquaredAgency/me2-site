@@ -283,7 +283,8 @@ export const content = {
     hero: {
       /** EC's hero line (14 Oct 2026), unchanged. */
       h1: 'We run the back office. You run the business.',
-      sub: 'Your own dedicated {SITE_NAME} person, with our specialist in each kind of work behind them.',
+      /** EC, 11 Dec 2026: the earlier line didn't read easily. */
+      sub: 'Your own dedicated {SITE_NAME} person runs it, with our specialists behind them.',
       pickLabel: 'What would you like off your plate?',
       picks: [
         { label: 'Finance and accounting', topic: 'Finance and accounting' },
