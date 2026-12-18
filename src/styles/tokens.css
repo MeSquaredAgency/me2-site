@@ -29,7 +29,7 @@
   --text-small: 0.875rem;
   --content-max: 1520px;
   --gutter: 20px;
-  --section-y: 112px;
+  --section-y: 72px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   /* The logo coral as RGB channels, for light: rgb(var(--glow) / 0.2). */
@@ -40,6 +40,6 @@
   --grid: 64px;
 }
 @media (min-width: 1000px) { :root { --grid: 88px; } }
-@media (min-width: 640px) { :root { --gutter: 40px; } }
+@media (min-width: 640px) { :root { --section-y: 112px; --gutter: 40px; } }
 @media (min-width: 1000px) { :root { --section-y: 176px; --gutter: 56px; } }
 @media (min-width: 1600px) { :root { --gutter: 72px; } }
