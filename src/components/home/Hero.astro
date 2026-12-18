@@ -133,14 +133,15 @@ const [first, second] = c.h1.split(/(?<=\.)\s+/);
 
   @media (max-width: 639px) {
     .hero { min-height: 0; }
-    .inner { padding-top: 46vh; }
+    .inner { padding-top: 43svh; }
     .hero { background: var(--color-abyss); }
-    .bg { inset: 0 0 auto; height: 66svh; }
+    .bg { inset: 0 0 auto; height: 62svh; }
     /* The caption sits at the foot of the photo, just above the heading, clear of the owner's face. */
-    .slides-ui { top: calc(46vh - 64px); bottom: auto; left: var(--gutter); right: auto; }
+    .slides-ui { top: calc(43svh - 64px); bottom: auto; left: var(--gutter); right: auto; }
     .bg::after { background: linear-gradient(0deg, var(--color-abyss) 0%, rgb(18 29 40 / 0.55) 35%, rgb(18 29 40 / 0.15) 70%, rgb(18 29 40 / 0.35) 100%); }
     h1 { font-size: clamp(2.8rem, 12.6vw, 4.2rem); }
-    .pick { padding: 16px; margin-inline: calc(-1 * 4px); }
+    .sub { margin-top: 20px; }
+    .pick { padding: 16px; margin-top: 28px; margin-inline: calc(-1 * 4px); }
     .pick-list :global(.pick-btn) { min-height: 44px; padding: 0 14px; font-size: 0.9rem; }
   }
 </style>

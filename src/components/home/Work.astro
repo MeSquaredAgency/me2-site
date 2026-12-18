@@ -52,6 +52,8 @@ const items = content.work.items
   .facts { font-size: 0.85rem; color: var(--color-haze); }
   .visit { justify-self: start; margin-top: 6px; font-weight: 560; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
   @media (hover: hover) and (pointer: fine) { .case-link:hover :global(.shot-img) { transform: translateY(-4px); } }
+  /* One column: the phone hangs below the screenshot, so the words start clear of it and use the full width. */
+  @media (max-width: 899px) { .case-link { gap: 48px; } .meta { padding-right: 0; } }
   @media (min-width: 900px) {
     .cases { grid-template-columns: 1fr 1fr; }
     .case.lead { grid-column: 1 / -1; }
